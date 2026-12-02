@@ -30,7 +30,8 @@ npm run dev
 2. เปิด **SQL Editor** แล้วรันไฟล์ SQL ตามลำดับดังนี้:
    1. `supabase/migrations/001_initial_schema.sql` — สร้างตาราง `branches`, `room_types`, `seasonal_rates`, `units`, `bookings`, `blocked_dates`, `user_roles`, Constraint ป้องกันการจองซ้อนทับ และ Row Level Security (RLS)
    2. `supabase/migrations/002_storage_and_gallery.sql` — สร้างตาราง `gallery_items`, `ical_sync_logs` และสร้าง Storage Bucket ชื่อ `hotel-media` พร้อม Storage Policies
-   3. `supabase/seed.sql` — เพิ่มข้อมูล 2 สาขา, ประเภทห้องพัก, เตียงรายเตียง และเรตราคา High Season
+   3. `supabase/migrations/003_grant_permissions.sql` — กำหนดสิทธิ์ PostgreSQL `GRANT` ให้ `anon`, `authenticated`, `service_role` เข้าถึงตารางผ่าน API ได้อย่างถูกต้อง (ร่วมกับ RLS)
+   4. `supabase/seed.sql` — เพิ่มข้อมูล 2 สาขา, ประเภทห้องพัก, เตียงรายเตียง และเรตราคา High Season
 3. นำค่า **Project Settings → API** มาใส่ใน `.env.local` และ Vercel:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
