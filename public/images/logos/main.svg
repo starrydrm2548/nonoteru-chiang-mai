@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none">
+  <rect x="2" y="6" width="44" height="44" rx="14" fill="#1E4D3B"/>
+  <path d="M24 16C18.5 21 16 27 16 32C16 36.4 19.6 40 24 40C28.4 40 32 36.4 32 32C32 27 29.5 21 24 16Z" stroke="#E8F3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 22V40" stroke="#E8F3EE" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="58" y="29" fill="#1E4D3B" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2">NONOTERU</text>
+  <text x="59" y="44" fill="#549178" font-family="sans-serif" font-size="10" font-weight="600" letter-spacing="3">CHIANG MAI</text>
+</svg>

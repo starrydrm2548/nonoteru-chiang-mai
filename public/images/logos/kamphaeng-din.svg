@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none">
+  <rect x="2" y="6" width="44" height="44" rx="14" fill="#6B705C"/>
+  <path d="M14 39V25C14 19.5 18.5 15 24 15C29.5 15 34 19.5 34 25V39" stroke="#F3EFE9" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M19 39V27C19 24.2 21.2 22 24 22C26.8 22 29 24.2 29 27V39" stroke="#DED6C8" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M11 39H37" stroke="#F3EFE9" stroke-width="2" stroke-linecap="round"/>
+  <text x="58" y="28" fill="#4A4E3D" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2">NONOTERU</text>
+  <rect x="58" y="34" width="122" height="16" rx="8" fill="#6B705C"/>
+  <text x="67" y="45" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="1.4">KAMPHAENG DIN</text>
+</svg>

@@ -1,0 +1,224 @@
+import { Locale } from "@/types/database";
+
+export const translations = {
+  th: {
+    brand: {
+      name: "NONOTERU CHIANG MAI",
+      subtitle: "บูทีคโฮเทลใจกลางเชียงใหม่",
+      tagline: "ความสงบเรียบง่าย ท่ามกลางเสน่ห์เมืองเก่าเชียงใหม่",
+    },
+    nav: {
+      home: "หน้าแรก",
+      klongMaeKha: "สาขาคลองแม่ข่า",
+      kamphaengDin: "สาขากำแพงดิน",
+      gallery: "แกลเลอรี",
+      facilities: "พื้นที่ส่วนกลาง & FAQ",
+      contact: "ติดต่อ & แผนที่",
+      bookNow: "จองห้องพัก",
+      admin: "ระบบหลังบ้าน",
+      quickSwitchLabel: "กำลังดูสาขา:",
+      switchToOtherBranch: "สลับไปดูสาขาอื่น",
+      viewAllBranches: "กลับหน้าเลือกสาขา",
+    },
+    home: {
+      eyebrow: "CHIANG MAI BOUTIQUE STAY · 2 DISTINCT LOCATIONS",
+      heroTitle: "เลือกสาขาที่ใช่ สำหรับการพักผ่อนในเชียงใหม่ของคุณ",
+      heroSubtitle:
+        "NONOTERU CHIANG MAI มี 2 สาขาที่มีเอกลักษณ์และประเภทห้องพักแตกต่างกัน กรุณาเลือกสาขาที่ต้องการก่อนค้นหาห้องว่างและทำการจอง เพื่อความถูกต้องในการเข้าพัก",
+      exploreBranch: "เข้าสู่หน้าสาขานี้",
+      viewRooms: "ดูห้องพักของสาขานี้",
+      branchOneRoomSummary: "ห้องส่วนตัว • ห้องพักรวม (เตียงล่างทั้งหมด)",
+      branchTwoRoomSummary: "ห้องพักรวม (เตียงล่างทั้งหมด) • ห้องครอบครัว",
+      lowerBunkBadge: "เตียงล่างทั้งหมด ไม่มีเตียงบน",
+      whyDirectTitle: "ทำไมต้องจองตรงกับ NONOTERU",
+      whyDirectSubtitle:
+        "รับประกันราคาดีที่สุด พร้อมส่วนลดเข้าพักหลายคืนและยืนยันห้องพักทันที",
+      perks: [
+        {
+          title: "เตียงล่างทุกเตียง ไม่มีเตียงบน",
+          desc: "ห้องพักรวมทั้ง 2 สาขาออกแบบให้เป็นเตียงล่างทั้งหมด ไม่ต้องปีนบันได หลับสบายเป็นส่วนตัว",
+        },
+        {
+          title: "แยก 2 สาขาชัดเจน ไม่สับสน",
+          desc: "โลโก้ สีประจำสาขา และแผนที่แยกกันชัดเจนทั้งก่อนและหลังยืนยันการจอง",
+        },
+        {
+          title: "ส่วนลดเข้าพักหลายคืนสูงสุด 20%",
+          desc: "พักตั้งแต่ 3 คืนขึ้นไปรับส่วนลดอัตโนมัติ พร้อมเลือกจ่ายเต็มจำนวนหรือมัดจำได้",
+        },
+        {
+          title: "ปลอดภัยด้วยระบบตัดสต็อกเรียลไทม์",
+          desc: "ชำระเงินผ่านบัตรเครดิต/Apple Pay ได้ทันที ยืนยันห้องพักอัตโนมัติทางอีเมลและ LINE",
+        },
+      ],
+      quickCompareTitle: "เปรียบเทียบความแตกต่างของทั้ง 2 สาขา",
+      quickCompareSubtitle:
+        "ตรวจสอบทำเลและประเภทห้องพักให้ตรงกับสไตล์การเดินทางของคุณ",
+      loungeNoteTitle: "สิ่งอำนวยความสะดวกส่วนกลางทั้ง 2 สาขา",
+      loungeNoteDesc:
+        "มีพื้นที่ส่วนกลางและมุมเครื่องดื่ม (ชา กาแฟ น้ำดื่ม ตู้เย็น ไมโครเวฟ) ให้บริการฟรีตลอด 24 ชั่วโมง พร้อม Wi-Fi ความเร็วสูงทุกห้อง (ไม่มีบริการครัวทำอาหาร)",
+    },
+    quickBook: {
+      title: "ค้นหาห้องว่าง & จองตรง",
+      step1Badge: "ขั้นตอนที่ 1 (จำเป็น)",
+      selectBranchLabel: "กรุณาเลือกสาขาก่อนค้นหา",
+      selectBranchPlaceholder: "-- โปรดเลือกสาขา (คลองแม่ข่า หรือ กำแพงดิน) --",
+      branchRequiredHint:
+        "กรุณาเลือกสาขาที่ต้องการเข้าพักก่อน เพื่อปลดล็อกวันที่และจำนวนผู้เข้าพัก",
+      checkIn: "วันเช็กอิน",
+      checkOut: "วันเช็กเอาต์",
+      guests: "จำนวนผู้เข้าพัก",
+      guestUnit: "ท่าน",
+      searchBtn: "เช็กห้องว่างและราคา",
+      selectBranchFirstError: "กรุณาเลือกสาขาก่อนกดค้นหาห้องว่าง",
+    },
+    branchPage: {
+      branchExclusiveNotice:
+        "คุณกำลังดูข้อมูลและห้องพักเฉพาะสาขานี้เท่านั้น กรุณาตรวจสอบชื่อสาขาให้ตรงกับแผนการเดินทางของคุณ",
+      roomsTitle: "ห้องพักที่เปิดให้บริการ",
+      roomsSubtitle:
+        "ราคาเริ่มต้นสำหรับการจองตรงผ่านเว็บไซต์ พร้อมรับส่วนลดอัตโนมัติเมื่อเข้าพัก 3 คืนขึ้นไป",
+      perNight: "/ คืน",
+      upToGuests: "สูงสุด {count} ท่าน",
+      extraGuestNote: "ผู้เข้าพักเสริม +{fee}/ท่าน/คืน",
+      multiNightPromo: "พัก 3+ คืน ลด {percent}%",
+      bookThisRoom: "จองห้องนี้",
+      dormLowerBunkNoticeTitle: "รับประกัน: เตียงล่างทั้งหมด ไม่มีเตียงบน",
+      dormLowerBunkNoticeDesc:
+        "ห้องพักรวมของเราทุกเตียงเป็นเตียงล่างระดับพื้นพร้อมม่านกั้นความเป็นส่วนตัว ไม่ต้องปีนบันได สะดวกและปลอดภัยสำหรับนักเดินทางทุกวัย",
+      locationTitle: "ที่ตั้งและการเดินทาง",
+      openGoogleMaps: "เปิดแผนที่ Google Maps",
+      chatTitle: "สอบถามข้อมูลเฉพาะสาขานี้โดยตรง",
+      chatSubtitle:
+        "ทักแชทหาทีมงานโดยระบบจะระบุชื่อสาขาให้อัตโนมัติ ลดความสับสน",
+      chatLine: "ทัก LINE สาขานี้",
+      chatWhatsApp: "ทัก WhatsApp สาขานี้",
+    },
+    categories: {
+      private: "ห้องส่วนตัว (Private Room)",
+      dormitory: "ห้องพักรวม (Dormitory)",
+      family: "ห้องครอบครัว (Family Room)",
+    },
+    footer: {
+      about:
+        "บูทีคโฮเทลสไตล์มินิมอลอบอุ่นในจังหวัดเชียงใหม่ ออกแบบเพื่อการพักผ่อนอย่างมีคุณภาพใน 2 ทำเลศักยภาพ",
+      branchesTitle: "สาขาของเรา",
+      centralContactTitle: "ช่องทางติดต่อส่วนกลาง (ใช้ร่วมกันทั้ง 2 สาขา)",
+      linksTitle: "เมนูลัด",
+      copyright: "© 2026 NONOTERU CHIANG MAI. All rights reserved.",
+      staffPortal: "เข้าสู่ระบบพนักงาน (Admin PMS)",
+    },
+  },
+  en: {
+    brand: {
+      name: "NONOTERU CHIANG MAI",
+      subtitle: "Minimalist Boutique Stay",
+      tagline: "Warm minimalist sanctuary in the heart of Chiang Mai",
+    },
+    nav: {
+      home: "Home",
+      klongMaeKha: "Klong Mae Kha",
+      kamphaengDin: "Kamphaeng Din",
+      gallery: "Gallery",
+      facilities: "Facilities & FAQ",
+      contact: "Contact & Map",
+      bookNow: "Book Now",
+      admin: "Staff PMS",
+      quickSwitchLabel: "Viewing Branch:",
+      switchToOtherBranch: "Switch Branch",
+      viewAllBranches: "All Branches",
+    },
+    home: {
+      eyebrow: "CHIANG MAI BOUTIQUE STAY · 2 DISTINCT LOCATIONS",
+      heroTitle: "Choose Your Preferred Branch in Chiang Mai",
+      heroSubtitle:
+        "NONOTERU CHIANG MAI operates two distinct branches with unique room styles and atmospheres. Please choose your branch first before checking availability to ensure a seamless stay.",
+      exploreBranch: "Explore This Branch",
+      viewRooms: "View Branch Rooms",
+      branchOneRoomSummary: "Private Room • Dormitory (All Lower Bunks)",
+      branchTwoRoomSummary: "Dormitory (All Lower Bunks) • Family Room",
+      lowerBunkBadge: "All Lower Bunks Only · No Upper Bunks",
+      whyDirectTitle: "Why Book Direct with NONOTERU",
+      whyDirectSubtitle:
+        "Best direct rate guarantee with automatic multi-night discounts and instant confirmation.",
+      perks: [
+        {
+          title: "100% Lower Bunks — No Upper Bunks",
+          desc: "Every dormitory bed across both branches is a comfortable ground-level lower bunk with full privacy curtains.",
+        },
+        {
+          title: "Crystal-Clear 2-Branch Identity",
+          desc: "Dedicated branch logos, color badges, and maps at every step so you always book the exact location you want.",
+        },
+        {
+          title: "Up to 20% Multi-Night Discount",
+          desc: "Stay 3+ or 7+ nights to unlock automatic direct-booking savings with flexible deposit or full payment.",
+        },
+        {
+          title: "Real-Time Inventory & Instant Confirmation",
+          desc: "Pay securely via Stripe (Visa, Mastercard, Amex, Apple Pay) with instant Email & LINE confirmation.",
+        },
+      ],
+      quickCompareTitle: "Compare Our Two Chiang Mai Branches",
+      quickCompareSubtitle:
+        "Find the neighborhood and room configuration that fits your trip best.",
+      loungeNoteTitle: "Shared Facilities at Both Branches",
+      loungeNoteDesc:
+        "Complimentary Common Lounge & Beverage Corner (tea, coffee, chilled drinking water, microwave, refrigerator) available 24/7 with high-speed Wi-Fi.",
+    },
+    quickBook: {
+      title: "Check Availability & Book Direct",
+      step1Badge: "Step 1 (Required)",
+      selectBranchLabel: "Select a Branch First",
+      selectBranchPlaceholder: "-- Select Branch (Klong Mae Kha or Kamphaeng Din) --",
+      branchRequiredHint:
+        "Please select your preferred branch first to unlock check-in dates and guest count.",
+      checkIn: "Check-in",
+      checkOut: "Check-out",
+      guests: "Guests",
+      guestUnit: "Guest(s)",
+      searchBtn: "Search Rooms & Rates",
+      selectBranchFirstError: "Please select a branch before searching.",
+    },
+    branchPage: {
+      branchExclusiveNotice:
+        "You are viewing rooms and information exclusively for this branch. Please double-check the branch name before booking.",
+      roomsTitle: "Available Room Types",
+      roomsSubtitle:
+        "Direct-booking nightly rates with automatic discounts for stays of 3 nights or more.",
+      perNight: "/ night",
+      upToGuests: "Up to {count} guest(s)",
+      extraGuestNote: "Extra guest +{fee}/night",
+      multiNightPromo: "Stay 3+ nights: {percent}% OFF",
+      bookThisRoom: "Book This Room",
+      dormLowerBunkNoticeTitle: "Guaranteed: All Lower Bunks Only — No Upper Bunks",
+      dormLowerBunkNoticeDesc:
+        "Every bed in our dormitory is positioned at floor level with blackout curtains, reading lights, and personal lockers—zero ladders, maximum comfort.",
+      locationTitle: "Location & Directions",
+      openGoogleMaps: "Open in Google Maps",
+      chatTitle: "Chat Directly About This Branch",
+      chatSubtitle:
+        "Our LINE and WhatsApp links automatically pre-fill this branch name so our team can assist you immediately.",
+      chatLine: "LINE Chat (Pre-filled)",
+      chatWhatsApp: "WhatsApp Chat (Pre-filled)",
+    },
+    categories: {
+      private: "Private Room",
+      dormitory: "Dormitory",
+      family: "Family Room",
+    },
+    footer: {
+      about:
+        "A warm minimalist boutique stay in Chiang Mai crafted for serene, effortless rest across two distinct heritage neighborhoods.",
+      branchesTitle: "Our 2 Branches",
+      centralContactTitle: "Central Concierge (Both Branches)",
+      linksTitle: "Quick Links",
+      copyright: "© 2026 NONOTERU CHIANG MAI. All rights reserved.",
+      staffPortal: "Staff Portal (Admin PMS)",
+    },
+  },
+} as const;
+
+export function getTranslation(locale: Locale) {
+  return translations[locale];
+}
