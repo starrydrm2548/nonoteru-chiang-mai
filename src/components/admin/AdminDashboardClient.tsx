@@ -79,11 +79,20 @@ interface DashboardData {
   }>;
 }
 
+/** Cancelled bookings and unpaid web checkouts are noise for front-desk staff. */
+function isInactiveBooking(bk: Booking) {
+  return (
+    bk.booking_status === "cancelled" ||
+    (bk.source === "direct_web" && bk.payment_status === "pending")
+  );
+}
+
 export function AdminDashboardClient() {
   const router = useRouter();
   const isDev = process.env.NODE_ENV === "development";
 
   const [devRole, setDevRole] = useState<UserRole>("owner");
+  const [showInactiveBookings, setShowInactiveBookings] = useState(false);
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -657,6 +666,18 @@ export function AdminDashboardClient() {
 
         {/* TAB 2: BOOKINGS & CHECK-IN/OUT */}
         {activeTab === "bookings" && (
+          <div className="space-y-3">
+          <label className="flex items-center gap-2 text-xs text-[#4C5F56]">
+            <input
+              type="checkbox"
+              checked={showInactiveBookings}
+              onChange={(e) => setShowInactiveBookings(e.target.checked)}
+            />
+            <span>
+              แสดงรายการที่ยกเลิก / จองเว็บแต่ยังไม่จ่าย (
+              {data.bookings.filter(isInactiveBooking).length})
+            </span>
+          </label>
           <div className="overflow-x-auto rounded-2xl border border-[#DCE8E2] bg-white shadow-card">
             <table className="w-full min-w-[850px] text-left text-xs sm:text-sm">
               <thead className="border-b border-[#EEF4F1] bg-[#F4F9F6] text-xs font-bold text-[#143327]">
@@ -671,7 +692,9 @@ export function AdminDashboardClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EEF4F1]">
-                {data.bookings.map((bk) => {
+                {data.bookings
+                  .filter((bk) => showInactiveBookings || !isInactiveBooking(bk))
+                  .map((bk) => {
                   const branch = data.branches.find(
                     (b) => b.id === bk.branch_id
                   );
@@ -798,6 +821,7 @@ export function AdminDashboardClient() {
                 })}
               </tbody>
             </table>
+          </div>
           </div>
         )}
 
