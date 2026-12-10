@@ -1,28 +1,11 @@
 import { Branch, GalleryItem, RoomType, SeasonalRate } from "@/types/database";
 
 export const CENTRAL_CONTACT = {
-  phone: "+66 53 271 889",
-  phoneHref: "tel:+6653271889",
-  email: "stay@nonoteruchiangmai.com",
-  lineId: "@nonoteruchiangmai",
-  lineBaseUrl: "https://line.me/R/oaMessage/@nonoteruchiangmai/?",
-  whatsappNumber: "6653271889",
-  wechatId: "NONOTERU_CNX",
+  phone: "098-919-8239",
+  phoneIntl: "+66989198239",
+  phoneHref: "tel:+66989198239",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61596268216213",
 };
-
-export function getSmartChatUrls(branchNameTh: string, branchNameEn: string, locale: "th" | "en") {
-  const message =
-    locale === "th"
-      ? `สนใจสอบถามห้องพัก NONOTERU ${branchNameTh}`
-      : `Hello, I'm interested in rooms at NONOTERU ${branchNameEn}`;
-
-  const encoded = encodeURIComponent(message);
-  return {
-    message,
-    lineUrl: `${CENTRAL_CONTACT.lineBaseUrl}${encoded}`,
-    whatsappUrl: `https://wa.me/${CENTRAL_CONTACT.whatsappNumber}?text=${encoded}`,
-  };
-}
 
 export const MOCK_BRANCHES: Branch[] = [
   {

@@ -1,23 +1,18 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, MessageSquare } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { Branch } from "@/types/database";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { getSmartChatUrls } from "@/data/mockData";
+import { CENTRAL_CONTACT } from "@/data/mockData";
 
 interface SmartChatBarProps {
   branch: Branch;
 }
 
 export function SmartChatBar({ branch }: SmartChatBarProps) {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const isKmk = branch.slug === "klong-mae-kha";
-  const { message, lineUrl, whatsappUrl } = getSmartChatUrls(
-    branch.name_th,
-    branch.name_en,
-    locale
-  );
 
   return (
     <div
@@ -35,30 +30,26 @@ export function SmartChatBar({ branch }: SmartChatBarProps) {
           <p className="mt-1.5 text-sm text-[#4C5F56]">
             {t.branchPage.chatSubtitle}
           </p>
-          <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-dashed border-[#B1D1C3] bg-white px-3.5 py-2 text-xs text-[#3B4A43]">
-            <span className="font-semibold text-[#1E4D3B]">Pre-filled:</span>
-            <span className="italic">&ldquo;{message}&rdquo;</span>
-          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <a
-            href={lineUrl}
+            href={CENTRAL_CONTACT.facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#06C755] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#05b04b]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#166fe0]"
           >
             <MessageCircle className="h-4 w-4" />
             <span>{t.branchPage.chatLine}</span>
           </a>
 
           <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1fb858]"
+            href={CENTRAL_CONTACT.phoneHref}
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white shadow-sm transition ${
+              isKmk ? "bg-[#1E4D3B] hover:bg-[#143327]" : "bg-[#6B705C] hover:bg-[#525645]"
+            }`}
           >
-            <MessageSquare className="h-4 w-4" />
+            <Phone className="h-4 w-4" />
             <span>{t.branchPage.chatWhatsApp}</span>
           </a>
         </div>

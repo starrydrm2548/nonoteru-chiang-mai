@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { BranchSlug, RoomType } from "@/types/database";
 import { BOOKING_ENABLED } from "@/lib/features";
-import { CENTRAL_CONTACT, MOCK_BRANCHES } from "@/data/mockData";
+import { CENTRAL_CONTACT } from "@/data/mockData";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { formatTHB } from "@/lib/pricing";
 
@@ -34,12 +34,7 @@ export function RoomCard({ room, branchSlug }: RoomCardProps) {
     (d) => d.min_nights === 3
   );
 
-  const branch = MOCK_BRANCHES.find((b) => b.slug === branchSlug);
-  const inquiryMessage =
-    locale === "th"
-      ? `สนใจสอบถามห้อง ${room.name_th} ${branch?.name_th ?? ""}`
-      : `Hello, I'm interested in the ${room.name_en} at NONOTERU ${branch?.name_en ?? ""}`;
-  const inquiryUrl = `${CENTRAL_CONTACT.lineBaseUrl}${encodeURIComponent(inquiryMessage)}`;
+  const inquiryUrl = CENTRAL_CONTACT.facebookUrl;
 
   const nextImage = () => {
     setImgIdx((prev) => (prev + 1) % images.length);

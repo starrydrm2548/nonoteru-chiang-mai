@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ExternalLink, Mail, MessageCircle, Phone } from "lucide-react";
+import { ExternalLink, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
 import { BOOKING_ENABLED } from "@/lib/features";
@@ -35,21 +35,14 @@ export function Footer() {
                   <span>{CENTRAL_CONTACT.phone}</span>
                 </a>
                 <a
-                  href={`mailto:${CENTRAL_CONTACT.email}`}
+                  href={CENTRAL_CONTACT.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-2 hover:text-[#1E4D3B]"
                 >
-                  <Mail className="h-4 w-4 text-[#1E4D3B]" />
-                  <span>{CENTRAL_CONTACT.email}</span>
+                  <MessageCircle className="h-4 w-4 text-[#1E4D3B]" />
+                  <span>Facebook: Nono Teru Hostel</span>
                 </a>
-                <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium text-[#1E4D3B]">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F3EE] px-2.5 py-1">
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    LINE: {CENTRAL_CONTACT.lineId}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F3EE] px-2.5 py-1">
-                    WeChat: {CENTRAL_CONTACT.wechatId}
-                  </span>
-                </div>
               </div>
             </div>
           </div>
@@ -167,8 +160,8 @@ export function Footer() {
                 ? "จองตรงปลอดภัยด้วย Stripe • ยืนยันห้องพักอัตโนมัติ"
                 : "Direct Booking Powered by Stripe • Instant Confirmation"
               : locale === "th"
-                ? "สอบถามห้องว่างและราคาทาง LINE / WhatsApp"
-                : "Ask about availability and rates on LINE / WhatsApp"}
+                ? "สอบถามห้องว่างและราคาทาง Facebook หรือโทร 098-919-8239"
+                : "Ask about availability and rates on Facebook or by phone"}
           </p>
         </div>
       </div>
