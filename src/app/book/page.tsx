@@ -24,6 +24,7 @@ import {
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { calculateStayPrice, formatTHB, PriceBreakdown } from "@/lib/pricing";
 import { Branch, BranchSlug, RoomType } from "@/types/database";
+import { localYmd } from "@/lib/dates";
 
 interface AvailabilityRoomItem {
   roomType: RoomType;
@@ -337,7 +338,7 @@ function BookingPageContent() {
                 </label>
                 <input
                   type="date"
-                  min={new Date().toISOString().split("T")[0]}
+                  min={localYmd()}
                   value={checkIn}
                   onChange={(e) => {
                     const nextIn = e.target.value;

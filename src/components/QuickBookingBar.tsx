@@ -14,6 +14,7 @@ import {
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { MOCK_BRANCHES } from "@/data/mockData";
 import { BranchSlug } from "@/types/database";
+import { localYmd } from "@/lib/dates";
 
 interface QuickBookingBarProps {
   preselectedBranch?: BranchSlug;
@@ -26,7 +27,7 @@ function getDefaultDates() {
   const checkOut = new Date(today);
   checkOut.setDate(today.getDate() + 3);
 
-  const fmt = (d: Date) => d.toISOString().split("T")[0];
+  const fmt = localYmd;
   return {
     todayStr: fmt(today),
     defaultIn: fmt(checkIn),

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Lock, Unlock } from "lucide-react";
 import { formatTHB } from "@/lib/pricing";
 import { Booking, Branch, RoomType, Unit, UserRole } from "@/types/database";
+import { localYmd } from "@/lib/dates";
 
 export interface BlockedDateItem {
   id: string;
@@ -92,7 +93,7 @@ export function AdminInventoryCalendar({
     return Array.from({ length: 14 }, (_, i) => {
       const d = new Date(base);
       d.setDate(base.getDate() + i);
-      const iso = d.toISOString().split("T")[0];
+      const iso = localYmd(d);
       return {
         iso,
         dayNum: d.getDate(),
