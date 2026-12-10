@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Loader2, Plus, X } from "lucide-react";
 import { calculateStayPrice, formatTHB } from "@/lib/pricing";
 import { Branch, RoomType, SeasonalRate, Unit, UserRole } from "@/types/database";
+import { localYmd } from "@/lib/dates";
 
 interface ManualBookingModalProps {
   open: boolean;
@@ -35,7 +36,7 @@ export function ManualBookingModal({
     roomTypes.find((r) => r.id === initialUnit?.room_type_id) || roomTypes[0];
 
   const defaultCheckIn =
-    preselectedDate || new Date().toISOString().split("T")[0];
+    preselectedDate || localYmd();
   const defaultCheckOutDate = new Date(defaultCheckIn);
   defaultCheckOutDate.setDate(defaultCheckOutDate.getDate() + 1);
   const defaultCheckOut = defaultCheckOutDate.toISOString().split("T")[0];
