@@ -147,6 +147,7 @@ export function Footer() {
                   {t.nav.contact}
                 </Link>
               </li>
+              {BOOKING_ENABLED && (
               <li className="pt-2">
                 <Link
                   href="/admin"
@@ -155,6 +156,7 @@ export function Footer() {
                   {t.footer.staffPortal}
                 </Link>
               </li>
+              )}
             </ul>
           </div>
         </div>
