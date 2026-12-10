@@ -127,7 +127,8 @@ export function BranchPageView({
           </div>
         </div>
 
-        {/* Lower Bunk Guarantee Callout */}
+        {/* Lower Bunk Guarantee Callout (only where a room is lower-bunk only) */}
+        {branchRooms.some((r) => r.is_lower_bunk_only) && (
         <div className="mb-8 flex flex-col items-start gap-4 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 sm:flex-row sm:items-center">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-[#143327]">
             <BedDouble className="h-6 w-6" />
@@ -141,6 +142,7 @@ export function BranchPageView({
             </p>
           </div>
         </div>
+        )}
 
         {/* Rooms Grid (Strictly only this branch's rooms) */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">

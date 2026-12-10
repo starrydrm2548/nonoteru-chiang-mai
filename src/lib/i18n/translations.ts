@@ -28,7 +28,7 @@ export const translations = {
         "NONOTERU CHIANG MAI มี 2 สาขาที่มีเอกลักษณ์และประเภทห้องพักแตกต่างกัน กรุณาเลือกสาขาที่ต้องการก่อนค้นหาห้องว่างและทำการจอง เพื่อความถูกต้องในการเข้าพัก",
       exploreBranch: "เข้าสู่หน้าสาขานี้",
       viewRooms: "ดูห้องพักของสาขานี้",
-      branchOneRoomSummary: "ห้องส่วนตัว • ห้องพักรวม (เตียงล่างทั้งหมด)",
+      branchOneRoomSummary: "ห้องเตียงเดียวส่วนตัว • ห้องพักรวมเตียงเดี่ยว",
       branchTwoRoomSummary: "ห้องพักรวม (เตียงล่างทั้งหมด) • ห้องครอบครัว",
       heroSubtitleInfo:
         "NONOTERU CHIANG MAI มี 2 สาขาที่มีเอกลักษณ์และประเภทห้องพักแตกต่างกัน เลือกดูสาขาที่ใช่ แล้วทักหาเราทาง Facebook หรือโทรสอบถามห้องว่างและราคาได้เลย",
@@ -163,7 +163,7 @@ export const translations = {
         "NONOTERU CHIANG MAI operates two distinct branches with unique room styles and atmospheres. Please choose your branch first before checking availability to ensure a seamless stay.",
       exploreBranch: "Explore This Branch",
       viewRooms: "View Branch Rooms",
-      branchOneRoomSummary: "Private Room • Dormitory (All Lower Bunks)",
+      branchOneRoomSummary: "Private Single-Bed Room • Single-Bed Dormitory",
       branchTwoRoomSummary: "Dormitory (All Lower Bunks) • Family Room",
       heroSubtitleInfo:
         "NONOTERU CHIANG MAI operates two distinct branches with unique room styles. Explore the branch that suits you, then message us on Facebook or call us for availability and rates.",
