@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ExternalLink, Mail, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
+import { BOOKING_ENABLED } from "@/lib/features";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { CENTRAL_CONTACT, MOCK_BRANCHES } from "@/data/mockData";
 
@@ -161,9 +162,13 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#DCE8E2] pt-6 text-xs text-[#5B7066] sm:flex-row">
           <p>{t.footer.copyright}</p>
           <p>
-            {locale === "th"
-              ? "จองตรงปลอดภัยด้วย Stripe • ยืนยันห้องพักอัตโนมัติ"
-              : "Direct Booking Powered by Stripe • Instant Confirmation"}
+            {BOOKING_ENABLED
+              ? locale === "th"
+                ? "จองตรงปลอดภัยด้วย Stripe • ยืนยันห้องพักอัตโนมัติ"
+                : "Direct Booking Powered by Stripe • Instant Confirmation"
+              : locale === "th"
+                ? "สอบถามห้องว่างและราคาทาง LINE / WhatsApp"
+                : "Ask about availability and rates on LINE / WhatsApp"}
           </p>
         </div>
       </div>

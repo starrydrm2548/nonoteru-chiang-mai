@@ -1,16 +1,28 @@
 import React from "react";
 import { BranchPageView } from "@/components/BranchPageView";
 import { getPublicBranchData } from "@/lib/publicData";
+import { BranchJsonLd } from "@/components/BranchJsonLd";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "ที่พักคลองแม่ข่า เชียงใหม่ | Klong Mae Kha",
+  description:
+    "ที่พัก NONOTERU สาขาคลองแม่ข่า เดิน 1 นาทีถึงถนนคนเดินริมคลองแม่ข่า มีห้องส่วนตัวและห้องพักรวมเตียงล่างทั้งหมด Stay steps from Klong Mae Kha canal, Chiang Mai: private rooms and all-lower-bunk dormitory.",
+  alternates: { canonical: "/klong-mae-kha" },
+};
 
 export default async function KlongMaeKhaPage() {
   const { branch, rooms } = await getPublicBranchData("klong-mae-kha");
   return (
-    <BranchPageView
-      branchSlug="klong-mae-kha"
-      branch={branch}
-      rooms={rooms}
-    />
+    <>
+      {branch && <BranchJsonLd branch={branch} rooms={rooms} />}
+      <BranchPageView
+        branchSlug="klong-mae-kha"
+        branch={branch}
+        rooms={rooms}
+      />
+    </>
   );
 }

@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isSupabaseConfigured } from "@/lib/availability";
 import { createAdminClient } from "@/lib/supabase/server";
+import { BOOKING_ENABLED } from "@/lib/features";
 
 export async function GET(request: NextRequest) {
+  if (!BOOKING_ENABLED) {
+    return NextResponse.json({ error: "Online booking is currently disabled." }, { status: 404 });
+  }
   const { searchParams } = new URL(request.url);
   const sessionId = searchParams.get("session_id");
   const ref = searchParams.get("ref");

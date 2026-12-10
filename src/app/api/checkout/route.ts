@@ -4,6 +4,7 @@ import { getBranchAvailability, isSupabaseConfigured } from "@/lib/availability"
 import { getStripeClient } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/server";
 import { BranchSlug } from "@/types/database";
+import { BOOKING_ENABLED } from "@/lib/features";
 
 const CheckoutSchema = z.object({
   branchSlug: z.enum(["klong-mae-kha", "kamphaeng-din"]),
@@ -20,6 +21,9 @@ const CheckoutSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  if (!BOOKING_ENABLED) {
+    return NextResponse.json({ error: "Online booking is currently disabled." }, { status: 404 });
+  }
   try {
     const body = await request.json();
     const parsed = CheckoutSchema.safeParse(body);

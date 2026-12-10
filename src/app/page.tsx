@@ -6,6 +6,7 @@ import {
   BedDouble,
   Coffee,
   CreditCard,
+  MessageCircle,
   ShieldCheck,
   Sparkles,
   Wifi,
@@ -14,13 +15,16 @@ import { SplitHeroBanner } from "@/components/SplitHeroBanner";
 import { QuickBookingBar } from "@/components/QuickBookingBar";
 import { BranchBadge } from "@/components/BranchBadge";
 import { BrandLogo } from "@/components/BrandLogo";
+import { BOOKING_ENABLED } from "@/lib/features";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { MOCK_BRANCHES } from "@/data/mockData";
 
 export default function HomePage() {
   const { locale, t } = useLanguage();
 
-  const perkIcons = [BedDouble, ShieldCheck, Sparkles, CreditCard];
+  const perkIcons = BOOKING_ENABLED
+    ? [BedDouble, ShieldCheck, Sparkles, CreditCard]
+    : [BedDouble, ShieldCheck, Coffee, MessageCircle];
 
   return (
     <div>
@@ -28,21 +32,21 @@ export default function HomePage() {
       <SplitHeroBanner />
 
       {/* Quick Booking Bar (Mandatory Branch Selection First) */}
-      <QuickBookingBar />
+      {BOOKING_ENABLED && <QuickBookingBar />}
 
       {/* Why Book Direct Section */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-2xl font-bold text-[#143327] sm:text-3xl">
-            {t.home.whyDirectTitle}
+            {BOOKING_ENABLED ? t.home.whyDirectTitle : t.home.infoTitle}
           </h2>
           <p className="mt-2.5 text-sm text-[#4C5F56] sm:text-base">
-            {t.home.whyDirectSubtitle}
+            {BOOKING_ENABLED ? t.home.whyDirectSubtitle : t.home.infoSubtitle}
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {t.home.perks.map((perk, idx) => {
+          {(BOOKING_ENABLED ? t.home.perks : t.home.perksInfo).map((perk, idx) => {
             const Icon = perkIcons[idx] ?? Sparkles;
             return (
               <div
@@ -125,10 +129,10 @@ export default function HomePage() {
                       {t.home.exploreBranch} →
                     </Link>
                     <Link
-                      href={`/book?branch=${branch.slug}`}
+                      href={BOOKING_ENABLED ? `/book?branch=${branch.slug}` : "/contact"}
                       className="inline-flex items-center rounded-full border border-black/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#1C2823] hover:bg-black/5"
                     >
-                      {t.nav.bookNow}
+                      {BOOKING_ENABLED ? t.nav.bookNow : t.nav.contactUs}
                     </Link>
                   </div>
                 </div>
