@@ -96,11 +96,6 @@ export function SplitHeroBanner() {
                             : t.home.branchTwoRoomSummary}
                         </span>
                       </div>
-                      {!isKmk && (
-                        <p className="mt-1.5 inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#1E4D3B] shadow-sm">
-                          ★ {t.home.lowerBunkBadge}
-                        </p>
-                      )}
                     </div>
                   </div>
 

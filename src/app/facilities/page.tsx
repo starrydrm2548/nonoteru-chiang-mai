@@ -49,9 +49,9 @@ export default function FacilitiesPage() {
   const faqs = [
     {
       qTh: "ห้องพักรวมมีเตียงบนหรือไม่?",
-      aTh: "ไม่มีครับ ห้องพักรวมทั้งสาขาคลองแม่ข่าและสาขากำแพงดินเป็นเตียงล่างทั้งหมด 100% เพื่อความสะดวกและปลอดภัย ไม่ต้องปีนบันได",
+      aTh: "ไม่มีครับ ห้องพักรวมทั้งสาขาคลองแม่ข่าและสาขากำแพงดินเป็นเตียงเดี่ยวทั้งหมด ไม่มีเตียงสองชั้น ไม่ต้องปีนบันได",
       qEn: "Do the dormitories have upper bunk beds?",
-      aEn: "No. Every dormitory bed at both Klong Mae Kha and Kamphaeng Din branches is a floor-level lower bunk with privacy curtains.",
+      aEn: "No. Every dormitory bed at both Klong Mae Kha and Kamphaeng Din branches is a single bed, with no bunk beds.",
     },
     {
       qTh: "สามารถฝากกระเป๋าก่อนเช็กอินได้ไหม?",

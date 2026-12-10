@@ -36,7 +36,9 @@ export function BranchPageView({
     initialBranch ?? MOCK_BRANCHES.find((b) => b.slug === branchSlug)!;
   const branchRooms =
     initialRooms ??
-    MOCK_ROOM_TYPES.filter((r) => r.branch_id === branch.id);
+    MOCK_ROOM_TYPES.filter(
+      (r) => r.branch_id === branch.id && r.available_units_count !== 0
+    );
   const isKmk = branch.slug === "klong-mae-kha";
   const highlights = locale === "th" ? branch.highlights_th : branch.highlights_en;
 
@@ -161,7 +163,7 @@ export function BranchPageView({
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-3xl border border-[#DCE8E2] bg-white shadow-card">
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+            <div className="flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-end sm:p-8 lg:col-span-12">
               <div>
                 <BranchBadge branchSlug={branch.slug} size="sm" />
                 <h2 className="mt-4 font-serif text-2xl font-bold text-[#143327]">
@@ -175,7 +177,7 @@ export function BranchPageView({
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-3">
                 <a
                   href={branch.map_url}
                   target="_blank"
@@ -199,13 +201,6 @@ export function BranchPageView({
               </div>
             </div>
 
-            <div className="h-64 lg:col-span-6 lg:h-auto">
-              <img
-                src={branch.building_image_url}
-                alt={locale === "th" ? branch.name_th : branch.name_en}
-                className="h-full w-full object-cover"
-              />
-            </div>
           </div>
         </div>
       </section>
