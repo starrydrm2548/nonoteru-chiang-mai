@@ -208,10 +208,24 @@ export function QuickBookingBar({ preselectedBranch }: QuickBookingBarProps) {
             </label>
             <input
               type="date"
-              min={checkIn}
+              min={(() => {
+                if (!checkIn) return undefined;
+                const d = new Date(checkIn);
+                d.setDate(d.getDate() + 1);
+                return d.toISOString().split("T")[0];
+              })()}
               value={checkOut}
               disabled={!isBranchSelected}
-              onChange={(e) => setCheckOut(e.target.value)}
+              onChange={(e) => {
+                const nextOut = e.target.value;
+                if (nextOut <= checkIn) {
+                  const d = new Date(checkIn);
+                  d.setDate(d.getDate() + 1);
+                  setCheckOut(d.toISOString().split("T")[0]);
+                } else {
+                  setCheckOut(nextOut);
+                }
+              }}
               className="w-full rounded-xl border border-[#DCE8E2] bg-white px-3.5 py-2.5 text-sm text-[#1C2823] focus:border-[#1E4D3B] focus:outline-none disabled:cursor-not-allowed disabled:bg-gray-100"
             />
           </div>

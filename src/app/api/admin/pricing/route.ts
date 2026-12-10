@@ -1,7 +1,14 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAdminSession, isOwnerOrAdmin } from "@/lib/adminAuth";
 import { createAdminClient } from "@/lib/supabase/server";
+
+function revalidatePublicPages() {
+  revalidatePath("/klong-mae-kha");
+  revalidatePath("/kamphaeng-din");
+  revalidatePath("/gallery");
+}
 
 const UpdateRoomPriceSchema = z.object({
   roomTypeId: z.string().min(1),
@@ -51,6 +58,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePublicPages();
   return NextResponse.json({ roomType: data });
 }
 
@@ -111,6 +119,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePublicPages();
   return NextResponse.json({ seasonalRate: data });
 }
 
@@ -140,5 +149,6 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePublicPages();
   return NextResponse.json({ ok: true });
 }

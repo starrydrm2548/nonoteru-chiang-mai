@@ -1,6 +1,13 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession, isOwnerOrAdmin } from "@/lib/adminAuth";
 import { createAdminClient } from "@/lib/supabase/server";
+
+function revalidatePublicPages() {
+  revalidatePath("/klong-mae-kha");
+  revalidatePath("/kamphaeng-din");
+  revalidatePath("/gallery");
+}
 
 export async function POST(request: NextRequest) {
   const session = await getAdminSession(request);
@@ -113,6 +120,7 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  revalidatePublicPages();
   return NextResponse.json({ galleryItem, publicUrl });
 }
 
@@ -148,5 +156,6 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePublicPages();
   return NextResponse.json({ ok: true });
 }

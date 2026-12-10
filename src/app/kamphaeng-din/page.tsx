@@ -1,6 +1,16 @@
 import React from "react";
 import { BranchPageView } from "@/components/BranchPageView";
+import { getPublicBranchData } from "@/lib/publicData";
 
-export default function KamphaengDinPage() {
-  return <BranchPageView branchSlug="kamphaeng-din" />;
+export const dynamic = "force-dynamic";
+
+export default async function KamphaengDinPage() {
+  const { branch, rooms } = await getPublicBranchData("kamphaeng-din");
+  return (
+    <BranchPageView
+      branchSlug="kamphaeng-din"
+      branch={branch}
+      rooms={rooms}
+    />
+  );
 }

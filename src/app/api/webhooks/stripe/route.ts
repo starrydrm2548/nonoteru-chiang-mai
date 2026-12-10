@@ -66,7 +66,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Idempotency guard
-    if (booking.payment_status === "paid") {
+    if (
+      booking.payment_status === "paid" ||
+      booking.payment_status === "deposit_paid"
+    ) {
       return NextResponse.json({ received: true, alreadyProcessed: true });
     }
 
@@ -74,11 +77,17 @@ export async function POST(request: NextRequest) {
       ? Math.round(session.amount_total / 100)
       : Number(booking.deposit_amount || booking.total_price);
 
-    // 1. Update booking status to 'paid'
+    const totalPrice = Number(booking.total_price);
+    const resolvedPaymentStatus =
+      booking.deposit_percent < 100 && paidBaht < totalPrice
+        ? "deposit_paid"
+        : "paid";
+
+    // 1. Update booking payment_status ('paid' or 'deposit_paid')
     const { error: updateError } = await supabase
       .from("bookings")
       .update({
-        payment_status: "paid",
+        payment_status: resolvedPaymentStatus,
         amount_paid: paidBaht,
         booking_status: "confirmed",
         stripe_session_id: session.id,
@@ -151,6 +160,26 @@ export async function POST(request: NextRequest) {
       sendBookingConfirmationEmail(notificationPayload),
       sendLineAdminAlert(notificationPayload),
     ]);
+  } else if (event.type === "checkout.session.expired") {
+    const session = event.data.object as Stripe.Checkout.Session;
+    const supabase = createAdminClient();
+    const bookingId = session.metadata?.bookingId;
+
+    const baseUpdate = supabase
+      .from("bookings")
+      .update({
+        payment_status: "cancelled",
+        booking_status: "cancelled",
+      })
+      .eq("payment_status", "pending");
+
+    const { error: expireError } = bookingId
+      ? await baseUpdate.eq("id", bookingId)
+      : await baseUpdate.eq("stripe_session_id", session.id);
+
+    if (expireError) {
+      console.error("Failed to expire pending booking:", expireError);
+    }
   }
 
   return NextResponse.json({ received: true });
