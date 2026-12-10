@@ -2,7 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Lock, Unlock } from "lucide-react";
-import { Branch, RoomType, Unit, UserRole } from "@/types/database";
+import { formatTHB } from "@/lib/pricing";
+import { Booking, Branch, RoomType, Unit, UserRole } from "@/types/database";
 
 export interface BlockedDateItem {
   id: string;
@@ -19,6 +20,7 @@ interface AdminInventoryCalendarProps {
   roomTypes: RoomType[];
   units: Unit[];
   blockedDates: BlockedDateItem[];
+  bookings: Booking[];
   currentRole: UserRole;
   onSelectEmptyCell: (unitId: string, dateIso: string) => void;
   onRemoveManualBlock: (blockId: string) => void;
@@ -70,6 +72,7 @@ export function AdminInventoryCalendar({
   roomTypes,
   units,
   blockedDates,
+  bookings,
   currentRole,
   onSelectEmptyCell,
   onRemoveManualBlock,
@@ -79,6 +82,9 @@ export function AdminInventoryCalendar({
   const [selectedBlock, setSelectedBlock] = useState<BlockedDateItem | null>(
     null
   );
+  const selectedBooking = selectedBlock?.booking_id
+    ? bookings.find((b) => b.id === selectedBlock.booking_id) ?? null
+    : null;
 
   const days = useMemo(() => {
     const base = new Date();
@@ -284,7 +290,10 @@ export function AdminInventoryCalendar({
 
       {/* Selected Block Detail Bar */}
       {selectedBlock && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#CBE0D5] bg-[#F4F9F6] p-4 text-xs">
+        <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-[#CBE0D5] bg-[#F4F9F6] p-4 text-xs">
+          {selectedBooking ? (
+            <BookingDetail booking={selectedBooking} />
+          ) : (
           <div>
             <span className="font-bold text-[#143327]">
               รายละเอียดบล็อกวันว่าง:
@@ -299,6 +308,7 @@ export function AdminInventoryCalendar({
               </span>
             )}
           </div>
+          )}
           <div className="flex items-center gap-2">
             {selectedBlock.source === "manual_block" &&
               (currentRole === "owner" || currentRole === "admin") && (
@@ -324,6 +334,99 @@ export function AdminInventoryCalendar({
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+const PAYMENT_LABELS: Record<string, string> = {
+  paid: "จ่ายครบแล้ว",
+  deposit_paid: "จ่ายมัดจำแล้ว",
+  pending: "รอชำระ",
+  refunded: "คืนเงินแล้ว",
+  cancelled: "ยกเลิก",
+};
+
+const SOURCE_LABELS: Record<string, string> = {
+  direct_web: "จองผ่านเว็บ",
+  walk_in: "Walk-in",
+  line: "LINE",
+  whatsapp: "WhatsApp",
+  phone: "โทรศัพท์",
+  booking_com: "Booking.com",
+  agoda: "Agoda",
+};
+
+/** Guest details staff need to contact the customer about a booking. */
+function BookingDetail({ booking }: { booking: Booking }) {
+  const total = Number(booking.total_price);
+  const paid = Number(booking.amount_paid);
+  const balance = Math.max(total - paid, 0);
+  const phoneDigits = (booking.guest_phone || "").replace(/[^\d+]/g, "");
+  // wa.me needs the international number without "+"; Thai 0xx -> 66xx
+  const waNumber = phoneDigits.replace(/^\+/, "").replace(/^0/, "66");
+
+  const rows: Array<[string, React.ReactNode]> = [
+    ["รหัสการจอง", booking.booking_ref],
+    ["ชื่อลูกค้า", booking.guest_name],
+    [
+      "เบอร์โทร",
+      booking.guest_phone ? (
+        <span className="flex flex-wrap items-center gap-2">
+          <a href={`tel:${phoneDigits}`} className="font-semibold text-[#1E4D3B] underline">
+            {booking.guest_phone}
+          </a>
+          {waNumber && (
+            <a
+              href={`https://wa.me/${waNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-[#25D366] px-2 py-0.5 text-[11px] font-semibold text-white"
+            >
+              WhatsApp
+            </a>
+          )}
+        </span>
+      ) : (
+        "-"
+      ),
+    ],
+    [
+      "อีเมล",
+      booking.guest_email ? (
+        <a href={`mailto:${booking.guest_email}`} className="font-semibold text-[#1E4D3B] underline">
+          {booking.guest_email}
+        </a>
+      ) : (
+        "-"
+      ),
+    ],
+    ["จำนวนผู้เข้าพัก", `${booking.guests_count} คน`],
+    ["วันเข้าพัก", `${booking.check_in} → ${booking.check_out}`],
+    ["ช่องทาง", SOURCE_LABELS[booking.source] || booking.source],
+    [
+      "การชำระเงิน",
+      `${PAYMENT_LABELS[booking.payment_status] || booking.payment_status} · จ่ายแล้ว ${formatTHB(paid)} จาก ${formatTHB(total)}`,
+    ],
+    [
+      "ยอดค้างชำระ",
+      <span key="bal" className={balance > 0 ? "font-bold text-amber-700" : ""}>
+        {formatTHB(balance)}
+      </span>,
+    ],
+    ["หมายเหตุจากลูกค้า", booking.notes || "-"],
+  ];
+
+  return (
+    <div className="min-w-[260px] flex-1">
+      <p className="mb-2 text-sm font-bold text-[#143327]">รายละเอียดการจอง</p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
+        {rows.map(([label, value]) => (
+          <React.Fragment key={label}>
+            <dt className="text-[#5B7066]">{label}</dt>
+            <dd className="text-[#1C2823]">{value}</dd>
+          </React.Fragment>
+        ))}
+      </dl>
     </div>
   );
 }
