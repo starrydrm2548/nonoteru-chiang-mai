@@ -60,10 +60,8 @@ export const MOCK_BRANCHES: Branch[] = [
     address_en: "Mueang Chiang Mai, Chiang Mai 50100",
     map_url: "https://maps.app.goo.gl/z4PKVUyEda9nLKC46",
     badge_color: "#6B705C",
-    hero_image_url:
-      "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=80",
-    building_image_url:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    hero_image_url: "/images/kamphaeng-din/cover.jpg",
+    building_image_url: "/images/kamphaeng-din/lounge.jpg",
     highlights_th: [
       "ใกล้ไนท์บาซาร์และประตูท่าแพเพียง 5 นาที",
       "ห้องพักรวมเตียงเดี่ยว",
@@ -199,8 +197,8 @@ export const MOCK_ROOM_TYPES: RoomType[] = [
       "High-speed Wi-Fi",
     ],
     images: [
-      "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+      "/images/kamphaeng-din/dormitory-1.jpg",
+      "/images/kamphaeng-din/dormitory-2.jpg",
     ],
     available_units_count: 4,
   },
