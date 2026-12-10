@@ -68,7 +68,7 @@ src/data/mockData.ts        mock data (fallback เมื่อไม่มี e
 
 ## 4. งานที่เสร็จและทดสอบแล้ว ✅
 1. หน้าเว็บลูกค้าครบทุกหน้า, 2 ภาษา, responsive, โลโก้/สีแยกสาขา, Smart Chat pre-fill (LINE/WhatsApp แนบชื่อสาขา)
-2. Supabase: รัน migration 001, 002, 003 + seed แล้ว / มีผู้ใช้ `owner` 1 บัญชี (`lovedream0809208085@gmail.com`)
+2. Supabase: รัน migration 001, 002, 003 + seed แล้ว / มีผู้ใช้ `owner` 1 บัญชี (อีเมลเจ้าของ ไม่ใส่ไว้เพราะ repo เป็น public)
 3. `npm run build` ผ่าน (24 หน้า + 12 API routes)
 4. Deploy บน Vercel แล้ว + ตั้ง Environment Variables ครบ (Supabase, Stripe, SITE_URL, CRON_SECRET, STRIPE_WEBHOOK_SECRET)
 5. Stripe Webhook ตั้งที่ `https://nonoteru-chiang-mai.vercel.app/api/webhooks/stripe` (event `checkout.session.completed` และรองรับ `checkout.session.expired` ในโค้ดแล้ว)

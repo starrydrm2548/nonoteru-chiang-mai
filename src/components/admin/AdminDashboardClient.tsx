@@ -644,6 +644,7 @@ export function AdminDashboardClient() {
             roomTypes={data.roomTypes}
             units={data.units}
             blockedDates={data.blockedDates}
+            bookings={data.bookings}
             currentRole={effectiveRole}
             onSelectEmptyCell={(unitId, dateIso) => {
               setPreselectedUnitId(unitId);
