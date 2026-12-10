@@ -148,6 +148,8 @@ export async function POST(request: NextRequest) {
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      // Unpaid checkouts expire after ~30 min (Stripe minimum) so pending rows clear fast
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       // Supports Visa, Mastercard, Amex, and Apple Pay (when domain is enabled in Stripe)
       payment_method_types: ["card"],
       customer_email: input.guestEmail.trim(),
