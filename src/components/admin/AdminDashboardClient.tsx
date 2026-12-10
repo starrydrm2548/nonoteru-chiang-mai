@@ -1562,7 +1562,10 @@ export function AdminDashboardClient() {
       </div>
 
       {/* Manual Booking Modal */}
+      {/* Mount only while open so each open starts from the clicked unit/date */}
+      {manualModalOpen && (
       <ManualBookingModal
+        key={`${preselectedUnitId ?? ""}-${preselectedDate ?? ""}`}
         open={manualModalOpen}
         onClose={() => setManualModalOpen(false)}
         onCreated={() => {
@@ -1577,6 +1580,7 @@ export function AdminDashboardClient() {
         preselectedUnitId={preselectedUnitId}
         preselectedDate={preselectedDate}
       />
+      )}
     </div>
   );
 }
