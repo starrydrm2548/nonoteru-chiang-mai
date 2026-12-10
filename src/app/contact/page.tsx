@@ -3,6 +3,7 @@
 import React from "react";
 import {
   ExternalLink,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -35,7 +36,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
           <a
             href={CENTRAL_CONTACT.phoneHref}
             className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4 hover:border-[#1E4D3B]"
@@ -47,6 +48,19 @@ export default function ContactPage() {
               </p>
               <p className="text-sm font-bold text-[#1C2823]">
                 {CENTRAL_CONTACT.phone}
+              </p>
+            </div>
+          </a>
+
+          <a
+            href={`mailto:${CENTRAL_CONTACT.email}`}
+            className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4 hover:border-[#1E4D3B]"
+          >
+            <Mail className="h-5 w-5 text-[#1E4D3B]" />
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold text-[#549178]">EMAIL</p>
+              <p className="truncate text-sm font-bold text-[#1C2823]">
+                {CENTRAL_CONTACT.email}
               </p>
             </div>
           </a>

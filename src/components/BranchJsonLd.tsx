@@ -13,11 +13,11 @@ export function BranchJsonLd({ branch, rooms }: { branch: Branch; rooms: RoomTyp
     url: `${SITE_URL}/${branch.slug}`,
     image: [branch.hero_image_url, branch.building_image_url].filter(Boolean),
     telephone: CENTRAL_CONTACT.phoneIntl,
+    email: CENTRAL_CONTACT.email,
     sameAs: [CENTRAL_CONTACT.facebookUrl],
     logo: `${SITE_URL}/images/logos/nonoteru-logo.jpg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: branch.address_en || branch.address,
       addressLocality: "Chiang Mai",
       addressRegion: "Chiang Mai",
       addressCountry: "TH",

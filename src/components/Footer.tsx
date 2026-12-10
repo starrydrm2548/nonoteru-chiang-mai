@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ExternalLink, MessageCircle, Phone } from "lucide-react";
+import { ExternalLink, Mail, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
 import { BOOKING_ENABLED } from "@/lib/features";
@@ -33,6 +33,13 @@ export function Footer() {
                 >
                   <Phone className="h-4 w-4 text-[#1E4D3B]" />
                   <span>{CENTRAL_CONTACT.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${CENTRAL_CONTACT.email}`}
+                  className="flex items-center gap-2 hover:text-[#1E4D3B]"
+                >
+                  <Mail className="h-4 w-4 text-[#1E4D3B]" />
+                  <span className="truncate">{CENTRAL_CONTACT.email}</span>
                 </a>
                 <a
                   href={CENTRAL_CONTACT.facebookUrl}
