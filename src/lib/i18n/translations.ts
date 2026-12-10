@@ -44,7 +44,7 @@ export const translations = {
         },
         {
           title: "ส่วนลดเข้าพักหลายคืนสูงสุด 20%",
-          desc: "พักตั้งแต่ 3 คืนขึ้นไปรับส่วนลดอัตโนมัติ พร้อมเลือกจ่ายเต็มจำนวนหรือมัดจำได้",
+          desc: "พักตั้งแต่ 3 คืนขึ้นไปรับส่วนลดอัตโนมัติ",
         },
         {
           title: "ปลอดภัยด้วยระบบตัดสต็อกเรียลไทม์",
@@ -152,7 +152,7 @@ export const translations = {
         },
         {
           title: "Up to 20% Multi-Night Discount",
-          desc: "Stay 3+ or 7+ nights to unlock automatic direct-booking savings with flexible deposit or full payment.",
+          desc: "Stay 3+ or 7+ nights to unlock automatic direct-booking savings.",
         },
         {
           title: "Real-Time Inventory & Instant Confirmation",
