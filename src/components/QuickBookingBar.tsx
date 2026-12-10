@@ -34,12 +34,6 @@ function getDefaultDates() {
   };
 }
 
-function addDays(dateStr: string, days: number) {
-  const d = new Date(`${dateStr}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().split("T")[0];
-}
-
 export function QuickBookingBar({ preselectedBranch }: QuickBookingBarProps) {
   const router = useRouter();
   const { locale, t } = useLanguage();
@@ -59,14 +53,6 @@ export function QuickBookingBar({ preselectedBranch }: QuickBookingBarProps) {
     e.preventDefault();
     if (!isBranchSelected) {
       setErrorMsg(t.quickBook.selectBranchFirstError);
-      return;
-    }
-    if (!checkIn || !checkOut || checkOut <= checkIn) {
-      setErrorMsg(
-        locale === "th"
-          ? "วันเช็กเอาต์ต้องอยู่หลังวันเช็กอินอย่างน้อย 1 วัน"
-          : "Check-out must be at least 1 day after check-in."
-      );
       return;
     }
     setErrorMsg(null);
@@ -203,8 +189,10 @@ export function QuickBookingBar({ preselectedBranch }: QuickBookingBarProps) {
               onChange={(e) => {
                 const nextIn = e.target.value;
                 setCheckIn(nextIn);
-                if (nextIn && nextIn >= checkOut) {
-                  setCheckOut(addDays(nextIn, 1));
+                if (nextIn >= checkOut) {
+                  const d = new Date(nextIn);
+                  d.setDate(d.getDate() + 1);
+                  setCheckOut(d.toISOString().split("T")[0]);
                 }
               }}
               className="w-full rounded-xl border border-[#DCE8E2] bg-white px-3.5 py-2.5 text-sm text-[#1C2823] focus:border-[#1E4D3B] focus:outline-none disabled:cursor-not-allowed disabled:bg-gray-100"
@@ -220,10 +208,24 @@ export function QuickBookingBar({ preselectedBranch }: QuickBookingBarProps) {
             </label>
             <input
               type="date"
-              min={checkIn ? addDays(checkIn, 1) : todayStr}
+              min={(() => {
+                if (!checkIn) return undefined;
+                const d = new Date(checkIn);
+                d.setDate(d.getDate() + 1);
+                return d.toISOString().split("T")[0];
+              })()}
               value={checkOut}
               disabled={!isBranchSelected}
-              onChange={(e) => setCheckOut(e.target.value)}
+              onChange={(e) => {
+                const nextOut = e.target.value;
+                if (nextOut <= checkIn) {
+                  const d = new Date(checkIn);
+                  d.setDate(d.getDate() + 1);
+                  setCheckOut(d.toISOString().split("T")[0]);
+                } else {
+                  setCheckOut(nextOut);
+                }
+              }}
               className="w-full rounded-xl border border-[#DCE8E2] bg-white px-3.5 py-2.5 text-sm text-[#1C2823] focus:border-[#1E4D3B] focus:outline-none disabled:cursor-not-allowed disabled:bg-gray-100"
             />
           </div>

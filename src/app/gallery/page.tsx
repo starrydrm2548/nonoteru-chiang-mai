@@ -1,11 +1,10 @@
 import React from "react";
-import { GalleryView } from "@/components/GalleryView";
+import { GalleryClient } from "@/components/GalleryClient";
 import { getPublicGalleryItems } from "@/lib/publicData";
 
-// Re-read photos uploaded via /admin at most once a minute
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function GalleryPage() {
   const items = await getPublicGalleryItems();
-  return <GalleryView items={items} />;
+  return <GalleryClient items={items} />;
 }

@@ -9,7 +9,8 @@ import {
   Info,
   MapPin,
 } from "lucide-react";
-import { Branch, RoomType } from "@/types/database";
+import { Branch, BranchSlug, RoomType } from "@/types/database";
+import { MOCK_BRANCHES, MOCK_ROOM_TYPES } from "@/data/mockData";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
@@ -18,13 +19,23 @@ import { RoomCard } from "./RoomCard";
 import { SmartChatBar } from "./SmartChatBar";
 
 interface BranchPageViewProps {
-  branch: Branch;
-  rooms: RoomType[];
+  branchSlug: BranchSlug;
+  branch?: Branch;
+  rooms?: RoomType[];
 }
 
-export function BranchPageView({ branch, rooms: branchRooms }: BranchPageViewProps) {
+export function BranchPageView({
+  branchSlug,
+  branch: initialBranch,
+  rooms: initialRooms,
+}: BranchPageViewProps) {
   const { locale, t } = useLanguage();
 
+  const branch =
+    initialBranch ?? MOCK_BRANCHES.find((b) => b.slug === branchSlug)!;
+  const branchRooms =
+    initialRooms ??
+    MOCK_ROOM_TYPES.filter((r) => r.branch_id === branch.id);
   const isKmk = branch.slug === "klong-mae-kha";
   const highlights = locale === "th" ? branch.highlights_th : branch.highlights_en;
 

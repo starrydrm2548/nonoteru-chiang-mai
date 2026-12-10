@@ -76,22 +76,6 @@ function SuccessContent() {
     );
   }
 
-  const totalPrice = Number(booking?.total_price || 0);
-  const amountPaid = Number(booking?.amount_paid || 0);
-  const isDepositBooking =
-    !!booking &&
-    (booking.payment_status === "deposit_paid" ||
-      (booking.deposit_percent < 100 && amountPaid < totalPrice));
-  const balanceDue = isDepositBooking
-    ? Math.max(
-        totalPrice -
-          (amountPaid > 0
-            ? amountPaid
-            : Math.round((totalPrice * booking!.deposit_percent) / 100)),
-        0
-      )
-    : 0;
-
   const branchSlug: BranchSlug =
     booking?.branch_slug === "kamphaeng-din"
       ? "kamphaeng-din"
@@ -110,13 +94,9 @@ function SuccessContent() {
             <CheckCircle2 className="h-10 w-10 text-[#D7E8E0]" />
           </div>
           <h1 className="mt-5 font-serif text-2xl font-bold sm:text-3xl">
-            {isDepositBooking
-              ? locale === "th"
-                ? "ชำระมัดจำและยืนยันการจองสำเร็จ!"
-                : "Deposit Paid & Booking Confirmed!"
-              : locale === "th"
-                ? "ชำระเงินและยืนยันการจองสำเร็จ!"
-                : "Booking Confirmed & Paid!"}
+            {locale === "th"
+              ? "ชำระเงินและยืนยันการจองสำเร็จ!"
+              : "Booking Confirmed & Paid!"}
           </h1>
           <p className="mt-1.5 text-sm text-white/90">
             {locale === "th"
@@ -178,38 +158,62 @@ function SuccessContent() {
                     {booking.guest_name}
                   </span>
                 </div>
-                <div className="flex justify-between py-2.5">
-                  <span className="text-[#5B7066]">
-                    {locale === "th" ? "ยอดชำระแล้ว" : "Amount Paid"}
-                  </span>
-                  <span className="font-bold text-[#1E4D3B]">
-                    {isDepositBooking
-                      ? formatTHB(totalPrice - balanceDue)
-                      : formatTHB(amountPaid || totalPrice)}
-                  </span>
-                </div>
-                {isDepositBooking && (
-                  <>
+                {(() => {
+                  const paidAmount = booking.amount_paid || booking.total_price;
+                  const remainingBalance = Math.max(
+                    0,
+                    booking.total_price - paidAmount
+                  );
+                  const isDeposit =
+                    remainingBalance > 0 ||
+                    booking.payment_status === "deposit_paid";
+
+                  if (isDeposit) {
+                    return (
+                      <>
+                        <div className="flex justify-between py-2.5">
+                          <span className="text-[#5B7066]">
+                            {locale === "th" ? "ยอดรวมทั้งหมด" : "Total Stay"}
+                          </span>
+                          <span className="font-semibold text-[#1C2823]">
+                            {formatTHB(booking.total_price)}
+                          </span>
+                        </div>
+                        <div className="flex justify-between py-2.5">
+                          <span className="text-[#5B7066]">
+                            {locale === "th"
+                              ? `ยอดมัดจำที่ชำระแล้ว (${booking.deposit_percent}%)`
+                              : `Deposit Paid (${booking.deposit_percent}%)`}
+                          </span>
+                          <span className="font-bold text-[#1E4D3B]">
+                            {formatTHB(paidAmount)}
+                          </span>
+                        </div>
+                        <div className="flex justify-between py-2.5">
+                          <span className="text-[#5B7066]">
+                            {locale === "th"
+                              ? "ยอดค้างชำระ ณ วันเช็กอิน"
+                              : "Balance Due at Check-in"}
+                          </span>
+                          <span className="font-bold text-[#8C6D46]">
+                            {formatTHB(remainingBalance)}
+                          </span>
+                        </div>
+                      </>
+                    );
+                  }
+
+                  return (
                     <div className="flex justify-between py-2.5">
                       <span className="text-[#5B7066]">
-                        {locale === "th" ? "ราคาห้องพักทั้งหมด" : "Total Stay Price"}
+                        {locale === "th" ? "ยอดชำระแล้ว" : "Amount Paid"}
                       </span>
-                      <span className="font-semibold text-[#1C2823]">
-                        {formatTHB(totalPrice)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between py-2.5">
-                      <span className="text-[#5B7066]">
-                        {locale === "th"
-                          ? "ยอดคงเหลือ (ชำระที่โรงแรมวันเช็กอิน)"
-                          : "Balance Due (pay at check-in)"}
-                      </span>
-                      <span className="font-bold text-amber-700">
-                        {formatTHB(balanceDue)}
+                      <span className="font-bold text-[#1E4D3B]">
+                        {formatTHB(paidAmount)}
                       </span>
                     </div>
-                  </>
-                )}
+                  );
+                })()}
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3 pt-2">

@@ -360,9 +360,23 @@ function BookingPageContent() {
                 </label>
                 <input
                   type="date"
-                  min={checkIn}
+                  min={(() => {
+                    if (!checkIn) return undefined;
+                    const d = new Date(checkIn);
+                    d.setDate(d.getDate() + 1);
+                    return d.toISOString().split("T")[0];
+                  })()}
                   value={checkOut}
-                  onChange={(e) => setCheckOut(e.target.value)}
+                  onChange={(e) => {
+                    const nextOut = e.target.value;
+                    if (nextOut <= checkIn) {
+                      const d = new Date(checkIn);
+                      d.setDate(d.getDate() + 1);
+                      setCheckOut(d.toISOString().split("T")[0]);
+                    } else {
+                      setCheckOut(nextOut);
+                    }
+                  }}
                   className="w-full rounded-xl border border-[#DCE8E2] px-3 py-2 text-sm"
                 />
               </div>

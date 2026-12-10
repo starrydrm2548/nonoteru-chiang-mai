@@ -140,9 +140,12 @@ export async function POST(request: NextRequest) {
     }
 
     const stripe = getStripeClient();
-    const siteUrl = (
+    const rawSiteUrl = (
       process.env.NEXT_PUBLIC_SITE_URL || request.nextUrl.origin
-    ).replace(/\/$/, "");
+    ).trim();
+    const siteUrl = (
+      /^https?:\/\//i.test(rawSiteUrl) ? rawSiteUrl : `https://${rawSiteUrl}`
+    ).replace(/\/+$/, "");
 
     const chargeLabel =
       pricing.depositPercent < 100

@@ -80,7 +80,9 @@ export async function getBranchAvailability(params: {
     .single();
 
   if (branchError || !branchRow) {
-    throw new Error(`Branch not found: ${branchSlug}`);
+    throw new Error(
+      `Branch not found (${branchSlug}): ${branchError?.message || "no matching row"}`
+    );
   }
 
   const mockBranchFallback =

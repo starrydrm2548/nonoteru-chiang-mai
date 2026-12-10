@@ -1,80 +1,147 @@
-import { MOCK_BRANCHES, MOCK_GALLERY_ITEMS, MOCK_ROOM_TYPES } from "@/data/mockData";
-import { getBranchAvailability, isSupabaseConfigured } from "@/lib/availability";
-import { createAdminClient } from "@/lib/supabase/server";
+import { createClient } from "@supabase/supabase-js";
+import {
+  MOCK_BRANCHES,
+  MOCK_GALLERY_ITEMS,
+  MOCK_ROOM_TYPES,
+} from "@/data/mockData";
 import { Branch, BranchSlug, GalleryItem, RoomType } from "@/types/database";
 
-function mockBranchData(branchSlug: BranchSlug) {
-  const branch =
-    MOCK_BRANCHES.find((b) => b.slug === branchSlug) || MOCK_BRANCHES[0];
-  return {
-    branch,
-    rooms: MOCK_ROOM_TYPES.filter((r) => r.branch_id === branch.id),
-  };
+export function isPublicSupabaseConfigured(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  return Boolean(url && anonKey && !url.includes("your-project-id"));
 }
 
-function isoDate(offsetDays: number) {
-  const d = new Date();
-  d.setDate(d.getDate() + offsetDays);
-  return d.toISOString().split("T")[0];
+function getPublicClient() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  );
 }
 
-/**
- * Branch + room types for the public branch pages.
- * Reads live Supabase data (prices, room images set in /admin) and falls back
- * to mockData when Supabase is not configured or the query fails.
- */
 export async function getPublicBranchData(
   branchSlug: BranchSlug
 ): Promise<{ branch: Branch; rooms: RoomType[] }> {
-  if (!isSupabaseConfigured()) return mockBranchData(branchSlug);
+  const fallbackBranch =
+    MOCK_BRANCHES.find((b) => b.slug === branchSlug) || MOCK_BRANCHES[0];
+  const fallbackRooms = MOCK_ROOM_TYPES.filter(
+    (r) => r.branch_id === fallbackBranch.id
+  );
+
+  if (!isPublicSupabaseConfigured()) {
+    return { branch: fallbackBranch, rooms: fallbackRooms };
+  }
 
   try {
-    const { branch, rooms } = await getBranchAvailability({
-      branchSlug,
-      checkIn: isoDate(1),
-      checkOut: isoDate(2),
-      guestsCount: 1,
+    const supabase = getPublicClient();
+    const { data: branchRow, error: branchError } = await supabase
+      .from("branches")
+      .select("*")
+      .eq("slug", branchSlug)
+      .single();
+
+    if (branchError || !branchRow) {
+      return { branch: fallbackBranch, rooms: fallbackRooms };
+    }
+
+    const branch: Branch = {
+      ...fallbackBranch,
+      id: branchRow.id,
+      slug: branchRow.slug as BranchSlug,
+      name_th: branchRow.name_th,
+      name_en: branchRow.name_en,
+      logo_url: branchRow.logo_url,
+      address: branchRow.address,
+      address_th: branchRow.address_th,
+      address_en: branchRow.address_en,
+      map_url: branchRow.map_url,
+      badge_color: branchRow.badge_color,
+      hero_image_url: branchRow.hero_image_url || fallbackBranch.hero_image_url,
+    };
+
+    const { data: roomRows, error: roomsError } = await supabase
+      .from("room_types")
+      .select("*")
+      .eq("branch_id", branch.id)
+      .order("sort_order", { ascending: true });
+
+    if (roomsError || !roomRows || roomRows.length === 0) {
+      return { branch, rooms: fallbackRooms };
+    }
+
+    const rooms: RoomType[] = roomRows.map((row) => {
+      const mockFallbackRoom = MOCK_ROOM_TYPES.find((m) => m.slug === row.slug);
+      const dbAmenities = Array.isArray(row.amenities) ? row.amenities : [];
+
+      return {
+        id: row.id,
+        branch_id: row.branch_id,
+        slug: row.slug,
+        name_th: row.name_th,
+        name_en: row.name_en,
+        category: row.category,
+        is_lower_bunk_only: Boolean(row.is_lower_bunk_only),
+        base_price: Number(row.base_price),
+        extra_guest_fee: Number(row.extra_guest_fee),
+        base_guests: row.base_guests,
+        max_guests: row.max_guests,
+        multi_night_discounts: row.multi_night_discounts || [],
+        description: row.description,
+        description_th: row.description_th,
+        description_en: row.description_en,
+        amenities_th:
+          mockFallbackRoom?.amenities_th && mockFallbackRoom.amenities_th.length > 0
+            ? mockFallbackRoom.amenities_th
+            : dbAmenities,
+        amenities_en:
+          mockFallbackRoom?.amenities_en && mockFallbackRoom.amenities_en.length > 0
+            ? mockFallbackRoom.amenities_en
+            : dbAmenities,
+        images:
+          Array.isArray(row.images) && row.images.length > 0
+            ? row.images
+            : mockFallbackRoom?.images || [],
+      };
     });
-    if (rooms.length === 0) return mockBranchData(branchSlug);
-    return { branch, rooms: rooms.map((r) => r.roomType) };
-  } catch (err) {
-    console.error("getPublicBranchData fallback to mock:", err);
-    return mockBranchData(branchSlug);
+
+    return { branch, rooms };
+  } catch {
+    return { branch: fallbackBranch, rooms: fallbackRooms };
   }
 }
 
-/**
- * Gallery photos uploaded through /admin (gallery_items table).
- * Falls back to mockData when Supabase is not configured, fails, or is empty.
- */
 export async function getPublicGalleryItems(): Promise<GalleryItem[]> {
-  if (!isSupabaseConfigured()) return MOCK_GALLERY_ITEMS;
+  if (!isPublicSupabaseConfigured()) {
+    return MOCK_GALLERY_ITEMS;
+  }
 
   try {
-    const supabase = createAdminClient();
+    const supabase = getPublicClient();
     const { data, error } = await supabase
       .from("gallery_items")
-      .select(
-        "id, branch_slug, building_label_th, building_label_en, room_label_th, room_label_en, image_url, category, sort_order, created_at"
-      )
+      .select("*")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
 
-    if (error) throw error;
-    if (!data || data.length === 0) return MOCK_GALLERY_ITEMS;
+    if (error || !data || data.length === 0) {
+      return MOCK_GALLERY_ITEMS;
+    }
 
     return data.map((row) => ({
       id: row.id,
-      branch_slug: row.branch_slug as BranchSlug,
+      branch_slug: (row.branch_slug === "kamphaeng-din"
+        ? "kamphaeng-din"
+        : "klong-mae-kha") as BranchSlug,
       building_label_th: row.building_label_th,
       building_label_en: row.building_label_en,
       room_label_th: row.room_label_th,
       room_label_en: row.room_label_en,
       image_url: row.image_url,
-      category: row.category as GalleryItem["category"],
+      category: (["exterior", "room", "lounge"].includes(row.category)
+        ? row.category
+        : "room") as GalleryItem["category"],
     }));
-  } catch (err) {
-    console.error("getPublicGalleryItems fallback to mock:", err);
+  } catch {
     return MOCK_GALLERY_ITEMS;
   }
 }

@@ -7,7 +7,11 @@ import { BranchSlug, GalleryItem } from "@/types/database";
 
 type FilterOption = "all" | BranchSlug;
 
-export function GalleryView({ items }: { items: GalleryItem[] }) {
+interface GalleryClientProps {
+  items: GalleryItem[];
+}
+
+export function GalleryClient({ items }: GalleryClientProps) {
   const { locale } = useLanguage();
   const [filter, setFilter] = useState<FilterOption>("all");
 
