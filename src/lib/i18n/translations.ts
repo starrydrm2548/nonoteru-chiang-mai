@@ -15,6 +15,7 @@ export const translations = {
       facilities: "พื้นที่ส่วนกลาง & FAQ",
       contact: "ติดต่อ & แผนที่",
       bookNow: "จองห้องพัก",
+      contactUs: "ติดต่อสอบถาม",
       admin: "ระบบหลังบ้าน",
       quickSwitchLabel: "กำลังดูสาขา:",
       switchToOtherBranch: "สลับไปดูสาขาอื่น",
@@ -29,6 +30,29 @@ export const translations = {
       viewRooms: "ดูห้องพักของสาขานี้",
       branchOneRoomSummary: "ห้องส่วนตัว • ห้องพักรวม (เตียงล่างทั้งหมด)",
       branchTwoRoomSummary: "ห้องพักรวม (เตียงล่างทั้งหมด) • ห้องครอบครัว",
+      heroSubtitleInfo:
+        "NONOTERU CHIANG MAI มี 2 สาขาที่มีเอกลักษณ์และประเภทห้องพักแตกต่างกัน เลือกดูสาขาที่ใช่ แล้วทักหาเราทาง Facebook หรือโทรสอบถามห้องว่างและราคาได้เลย",
+      infoTitle: "ทำไมต้องพักกับ NONOTERU",
+      infoSubtitle:
+        "ที่พักสไตล์มินิมอลอบอุ่น 2 ทำเลใจกลางเชียงใหม่ ทักแชทสอบถามห้องว่างได้ทุกวัน",
+      perksInfo: [
+        {
+          title: "เตียงล่างทุกเตียง ไม่มีเตียงบน",
+          desc: "ห้องพักรวมทั้ง 2 สาขาออกแบบให้เป็นเตียงล่างทั้งหมด ไม่ต้องปีนบันได หลับสบายเป็นส่วนตัว",
+        },
+        {
+          title: "2 ทำเลใจกลางเมืองเก่า",
+          desc: "สาขาคลองแม่ข่าเดินถึงถนนคนเดินริมคลอง สาขากำแพงดินใกล้ไนท์บาซาร์และคูเมือง",
+        },
+        {
+          title: "พื้นที่ส่วนกลางฟรี 24 ชม.",
+          desc: "มุมเครื่องดื่ม ชา กาแฟ น้ำดื่ม ตู้เย็น ไมโครเวฟ และ Wi-Fi ความเร็วสูงทุกห้อง",
+        },
+        {
+          title: "สอบถามง่ายผ่านแชท",
+          desc: "ทักแชทหาเราทาง Facebook หรือโทร 098-919-8239 ทีมงานพร้อมตอบเรื่องห้องว่าง ราคา และการเดินทาง",
+        },
+      ],
       lowerBunkBadge: "เตียงล่างทั้งหมด ไม่มีเตียงบน",
       whyDirectTitle: "ทำไมต้องจองตรงกับ NONOTERU",
       whyDirectSubtitle:
@@ -83,6 +107,9 @@ export const translations = {
       extraGuestNote: "ผู้เข้าพักเสริม +{fee}/ท่าน/คืน",
       multiNightPromo: "พัก 3+ คืน ลด {percent}%",
       bookThisRoom: "จองห้องนี้",
+      inquireThisRoom: "สอบถามห้องนี้ทาง Facebook",
+      roomsSubtitleInfo:
+        "สนใจห้องไหน ทักสอบถามห้องว่างและราคาทาง Facebook หรือโทรหาเราได้เลย",
       dormLowerBunkNoticeTitle: "รับประกัน: เตียงล่างทั้งหมด ไม่มีเตียงบน",
       dormLowerBunkNoticeDesc:
         "ห้องพักรวมของเราทุกเตียงเป็นเตียงล่างระดับพื้นพร้อมม่านกั้นความเป็นส่วนตัว ไม่ต้องปีนบันได สะดวกและปลอดภัยสำหรับนักเดินทางทุกวัย",
@@ -90,9 +117,9 @@ export const translations = {
       openGoogleMaps: "เปิดแผนที่ Google Maps",
       chatTitle: "สอบถามข้อมูลเฉพาะสาขานี้โดยตรง",
       chatSubtitle:
-        "ทักแชทหาทีมงานโดยระบบจะระบุชื่อสาขาให้อัตโนมัติ ลดความสับสน",
-      chatLine: "ทัก LINE สาขานี้",
-      chatWhatsApp: "ทัก WhatsApp สาขานี้",
+        "ทักแชท Facebook หรือโทรหาเรา แล้วแจ้งชื่อสาขาที่สนใจได้เลย",
+      chatLine: "ทักแชท Facebook",
+      chatWhatsApp: "โทร 098-919-8239",
     },
     categories: {
       private: "ห้องส่วนตัว (Private Room)",
@@ -123,6 +150,7 @@ export const translations = {
       facilities: "Facilities & FAQ",
       contact: "Contact & Map",
       bookNow: "Book Now",
+      contactUs: "Contact Us",
       admin: "Staff PMS",
       quickSwitchLabel: "Viewing Branch:",
       switchToOtherBranch: "Switch Branch",
@@ -137,6 +165,29 @@ export const translations = {
       viewRooms: "View Branch Rooms",
       branchOneRoomSummary: "Private Room • Dormitory (All Lower Bunks)",
       branchTwoRoomSummary: "Dormitory (All Lower Bunks) • Family Room",
+      heroSubtitleInfo:
+        "NONOTERU CHIANG MAI operates two distinct branches with unique room styles. Explore the branch that suits you, then message us on Facebook or call us for availability and rates.",
+      infoTitle: "Why Stay with NONOTERU",
+      infoSubtitle:
+        "A warm minimalist stay in two central Chiang Mai locations. Message us any day to check availability.",
+      perksInfo: [
+        {
+          title: "100% Lower Bunks — No Upper Bunks",
+          desc: "Every dormitory bed across both branches is a comfortable ground-level lower bunk with full privacy curtains.",
+        },
+        {
+          title: "Two Old City Locations",
+          desc: "Klong Mae Kha is steps from the canal walkway; Kamphaeng Din is near the Night Bazaar and the city moat.",
+        },
+        {
+          title: "Free 24/7 Common Lounge",
+          desc: "Tea, coffee, drinking water, fridge, microwave and high-speed Wi-Fi in every room.",
+        },
+        {
+          title: "Easy Chat Inquiries",
+          desc: "Message us on Facebook or call +66 98 919 8239 and our team will help with availability, rates and directions.",
+        },
+      ],
       lowerBunkBadge: "All Lower Bunks Only · No Upper Bunks",
       whyDirectTitle: "Why Book Direct with NONOTERU",
       whyDirectSubtitle:
@@ -191,6 +242,9 @@ export const translations = {
       extraGuestNote: "Extra guest +{fee}/night",
       multiNightPromo: "Stay 3+ nights: {percent}% OFF",
       bookThisRoom: "Book This Room",
+      inquireThisRoom: "Ask About This Room on Facebook",
+      roomsSubtitleInfo:
+        "Interested in a room? Message us on Facebook or call us for availability and rates.",
       dormLowerBunkNoticeTitle: "Guaranteed: All Lower Bunks Only — No Upper Bunks",
       dormLowerBunkNoticeDesc:
         "Every bed in our dormitory is positioned at floor level with blackout curtains, reading lights, and personal lockers—zero ladders, maximum comfort.",
@@ -198,9 +252,9 @@ export const translations = {
       openGoogleMaps: "Open in Google Maps",
       chatTitle: "Chat Directly About This Branch",
       chatSubtitle:
-        "Our LINE and WhatsApp links automatically pre-fill this branch name so our team can assist you immediately.",
-      chatLine: "LINE Chat (Pre-filled)",
-      chatWhatsApp: "WhatsApp Chat (Pre-filled)",
+        "Message us on Facebook or give us a call and let us know which branch you are interested in.",
+      chatLine: "Chat on Facebook",
+      chatWhatsApp: "Call +66 98 919 8239",
     },
     categories: {
       private: "Private Room",

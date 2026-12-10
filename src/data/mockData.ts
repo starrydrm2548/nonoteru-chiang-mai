@@ -1,28 +1,12 @@
 import { Branch, GalleryItem, RoomType, SeasonalRate } from "@/types/database";
 
 export const CENTRAL_CONTACT = {
-  phone: "+66 53 271 889",
-  phoneHref: "tel:+6653271889",
-  email: "stay@nonoteruchiangmai.com",
-  lineId: "@nonoteruchiangmai",
-  lineBaseUrl: "https://line.me/R/oaMessage/@nonoteruchiangmai/?",
-  whatsappNumber: "6653271889",
-  wechatId: "NONOTERU_CNX",
+  phone: "098-919-8239",
+  phoneIntl: "+66989198239",
+  phoneHref: "tel:+66989198239",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61596268216213",
+  email: "nonoterukamphaengdin@gmail.com",
 };
-
-export function getSmartChatUrls(branchNameTh: string, branchNameEn: string, locale: "th" | "en") {
-  const message =
-    locale === "th"
-      ? `สนใจสอบถามห้องพัก NONOTERU ${branchNameTh}`
-      : `Hello, I'm interested in rooms at NONOTERU ${branchNameEn}`;
-
-  const encoded = encodeURIComponent(message);
-  return {
-    message,
-    lineUrl: `${CENTRAL_CONTACT.lineBaseUrl}${encoded}`,
-    whatsappUrl: `https://wa.me/${CENTRAL_CONTACT.whatsappNumber}?text=${encoded}`,
-  };
-}
 
 export const MOCK_BRANCHES: Branch[] = [
   {
@@ -39,10 +23,10 @@ export const MOCK_BRANCHES: Branch[] = [
     description_en:
       "Steps away from Chiang Mai's iconic Klong Mae Kha canal walkway. Offering tranquil Minimalist Private Rooms and our signature All-Lower-Bunk Dormitory.",
     logo_url: "/images/logos/klong-mae-kha.svg",
-    address: "99/12 Ragang Rd, Haiya, Mueang Chiang Mai 50100",
-    address_th: "99/12 ถนนระแกง (ติดคลองแม่ข่า) ต.หายยา อ.เมือง จ.เชียงใหม่ 50100",
-    address_en: "99/12 Ragang Rd (Klong Mae Kha), Haiya, Mueang Chiang Mai 50100",
-    map_url: "https://maps.google.com/?q=Klong+Mae+Kha+Chiang+Mai",
+    address: "Mueang Chiang Mai, Chiang Mai 50100",
+    address_th: "อ.เมืองเชียงใหม่ จ.เชียงใหม่ 50100",
+    address_en: "Mueang Chiang Mai, Chiang Mai 50100",
+    map_url: "https://maps.app.goo.gl/z4PKVUyEda9nLKC46",
     badge_color: "#1E4D3B",
     hero_image_url:
       "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1400&q=80",
@@ -73,10 +57,10 @@ export const MOCK_BRANCHES: Branch[] = [
     description_en:
       "Located on historic Kamphaeng Din Road near Chiang Mai Night Bazaar. Featuring spacious Family Suites and our calm Earth-Tone All-Lower-Bunk Dormitory.",
     logo_url: "/images/logos/kamphaeng-din.svg",
-    address: "148/5 Kamphaeng Din Rd, Chang Khlan, Mueang Chiang Mai 50100",
-    address_th: "148/5 ถนนกำแพงดิน ต.ช้างคลาน อ.เมือง จ.เชียงใหม่ 50100",
-    address_en: "148/5 Kamphaeng Din Rd, Chang Khlan, Mueang Chiang Mai 50100",
-    map_url: "https://maps.google.com/?q=Kamphaeng+Din+Road+Chiang+Mai",
+    address: "Mueang Chiang Mai, Chiang Mai 50100",
+    address_th: "อ.เมืองเชียงใหม่ จ.เชียงใหม่ 50100",
+    address_en: "Mueang Chiang Mai, Chiang Mai 50100",
+    map_url: "https://maps.app.goo.gl/z4PKVUyEda9nLKC46",
     badge_color: "#6B705C",
     hero_image_url:
       "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=80",

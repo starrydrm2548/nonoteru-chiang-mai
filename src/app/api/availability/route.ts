@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBranchAvailability } from "@/lib/availability";
 import { BranchSlug } from "@/types/database";
+import { BOOKING_ENABLED } from "@/lib/features";
 
 export async function GET(request: NextRequest) {
+  if (!BOOKING_ENABLED) {
+    return NextResponse.json({ error: "Online booking is currently disabled." }, { status: 404 });
+  }
   try {
     const { searchParams } = new URL(request.url);
     const branchParam = searchParams.get("branch") || "klong-mae-kha";

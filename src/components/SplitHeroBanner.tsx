@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BedDouble, Sparkles } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
+import { BOOKING_ENABLED } from "@/lib/features";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { MOCK_BRANCHES } from "@/data/mockData";
 
@@ -24,7 +25,7 @@ export function SplitHeroBanner() {
             {t.home.heroTitle}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#4C5F56] sm:text-base">
-            {t.home.heroSubtitle}
+            {BOOKING_ENABLED ? t.home.heroSubtitle : t.home.heroSubtitleInfo}
           </p>
         </div>
 
@@ -116,14 +117,14 @@ export function SplitHeroBanner() {
                     </Link>
 
                     <Link
-                      href={`/book?branch=${branch.slug}`}
+                      href={BOOKING_ENABLED ? `/book?branch=${branch.slug}` : "/contact"}
                       className={`inline-flex items-center justify-center rounded-full border px-4 py-3 text-sm font-semibold transition ${
                         isKmk
                           ? "border-[#1E4D3B] text-[#1E4D3B] hover:bg-[#E8F3EE]"
                           : "border-[#6B705C] text-[#4A4E3D] hover:bg-[#F3EFE9]"
                       }`}
                     >
-                      {t.nav.bookNow}
+                      {BOOKING_ENABLED ? t.nav.bookNow : t.nav.contactUs}
                     </Link>
                   </div>
                 </div>

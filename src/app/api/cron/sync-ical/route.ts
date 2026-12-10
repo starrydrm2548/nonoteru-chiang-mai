@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isSupabaseConfigured } from "@/lib/availability";
 import { syncUnitIcalFeed } from "@/lib/ical";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
+import { BOOKING_ENABLED } from "@/lib/features";
 
 async function authorizeRequest(request: NextRequest): Promise<boolean> {
   const cronSecret = process.env.CRON_SECRET;
@@ -124,9 +125,15 @@ async function runSync(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
+  if (!BOOKING_ENABLED) {
+    return NextResponse.json({ skipped: true, reason: "OTA sync is disabled." });
+  }
   return runSync(request);
 }
 
 export async function POST(request: NextRequest) {
+  if (!BOOKING_ENABLED) {
+    return NextResponse.json({ skipped: true, reason: "OTA sync is disabled." });
+  }
   return runSync(request);
 }

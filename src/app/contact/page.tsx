@@ -6,16 +6,11 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  MessageSquare,
   Phone,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BranchBadge } from "@/components/BranchBadge";
-import {
-  CENTRAL_CONTACT,
-  MOCK_BRANCHES,
-  getSmartChatUrls,
-} from "@/data/mockData";
+import { CENTRAL_CONTACT, MOCK_BRANCHES } from "@/data/mockData";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export default function ContactPage() {
@@ -36,19 +31,21 @@ export default function ContactPage() {
           </h1>
           <p className="mt-2 text-sm text-[#4C5F56]">
             {locale === "th"
-              ? "ใช้บัญชีติดต่อส่วนกลางเดียวกันทั้ง 2 สาขา สามารถเลือกปุ่มทักแชทเฉพาะสาขาด้านล่างเพื่อให้ทีมงานทราบสาขาที่ท่านสนใจทันที"
-              : "One central concierge desk serving both branches. Use the branch-specific chat buttons below to pre-fill your selected branch."}
+              ? "ใช้ช่องทางติดต่อเดียวกันทั้ง 2 สาขา ทักแชท Facebook หรือโทรหาเรา แล้วแจ้งสาขาที่สนใจได้เลย"
+              : "One contact for both branches. Message us on Facebook or call, and let us know which branch you are interested in."}
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
           <a
             href={CENTRAL_CONTACT.phoneHref}
             className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4 hover:border-[#1E4D3B]"
           >
             <Phone className="h-5 w-5 text-[#1E4D3B]" />
             <div>
-              <p className="text-[11px] font-semibold text-[#549178]">PHONE</p>
+              <p className="text-[11px] font-semibold text-[#549178]">
+                {locale === "th" ? "โทรศัพท์" : "PHONE"}
+              </p>
               <p className="text-sm font-bold text-[#1C2823]">
                 {CENTRAL_CONTACT.phone}
               </p>
@@ -57,7 +54,7 @@ export default function ContactPage() {
 
           <a
             href={`mailto:${CENTRAL_CONTACT.email}`}
-            className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4 hover:border-[#1E4D3B] lg:col-span-2"
+            className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4 hover:border-[#1E4D3B]"
           >
             <Mail className="h-5 w-5 text-[#1E4D3B]" />
             <div className="min-w-0">
@@ -68,25 +65,20 @@ export default function ContactPage() {
             </div>
           </a>
 
-          <div className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4">
-            <MessageCircle className="h-5 w-5 text-[#06C755]" />
-            <div>
-              <p className="text-[11px] font-semibold text-[#549178]">LINE OA</p>
-              <p className="text-sm font-bold text-[#1C2823]">
-                {CENTRAL_CONTACT.lineId}
+          <a
+            href={CENTRAL_CONTACT.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4 hover:border-[#1877F2]"
+          >
+            <MessageCircle className="h-5 w-5 text-[#1877F2]" />
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold text-[#549178]">FACEBOOK</p>
+              <p className="truncate text-sm font-bold text-[#1C2823]">
+                Nono Teru Hostel
               </p>
             </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4">
-            <MessageSquare className="h-5 w-5 text-[#1E4D3B]" />
-            <div>
-              <p className="text-[11px] font-semibold text-[#549178]">WECHAT</p>
-              <p className="text-sm font-bold text-[#1C2823]">
-                {CENTRAL_CONTACT.wechatId}
-              </p>
-            </div>
-          </div>
+          </a>
         </div>
       </div>
 
@@ -94,11 +86,6 @@ export default function ContactPage() {
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
         {MOCK_BRANCHES.map((branch) => {
           const isKmk = branch.slug === "klong-mae-kha";
-          const { lineUrl, whatsappUrl } = getSmartChatUrls(
-            branch.name_th,
-            branch.name_en,
-            locale
-          );
 
           return (
             <div
@@ -142,23 +129,21 @@ export default function ContactPage() {
                   </a>
 
                   <a
-                    href={lineUrl}
+                    href={CENTRAL_CONTACT.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#06C755] px-4 py-2.5 text-sm font-semibold text-white"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-4 py-2.5 text-sm font-semibold text-white"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>LINE</span>
+                    <span>Facebook</span>
                   </a>
 
                   <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white"
+                    href={CENTRAL_CONTACT.phoneHref}
+                    className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2.5 text-sm font-semibold text-[#1C2823]"
                   >
-                    <MessageSquare className="h-4 w-4" />
-                    <span>WhatsApp</span>
+                    <Phone className="h-4 w-4" />
+                    <span>{CENTRAL_CONTACT.phone}</span>
                   </a>
                 </div>
               </div>

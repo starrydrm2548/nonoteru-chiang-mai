@@ -12,6 +12,8 @@ import {
   Users,
 } from "lucide-react";
 import { BranchSlug, RoomType } from "@/types/database";
+import { BOOKING_ENABLED } from "@/lib/features";
+import { CENTRAL_CONTACT } from "@/data/mockData";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { formatTHB } from "@/lib/pricing";
 
@@ -31,6 +33,8 @@ export function RoomCard({ room, branchSlug }: RoomCardProps) {
   const threeNightRule = room.multi_night_discounts?.find(
     (d) => d.min_nights === 3
   );
+
+  const inquiryUrl = CENTRAL_CONTACT.facebookUrl;
 
   const nextImage = () => {
     setImgIdx((prev) => (prev + 1) % images.length);
@@ -74,7 +78,7 @@ export function RoomCard({ room, branchSlug }: RoomCardProps) {
         </div>
 
         {/* Multi-night promo badge */}
-        {threeNightRule && (
+        {BOOKING_ENABLED && threeNightRule && (
           <div className="absolute bottom-4 left-4">
             <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#1E4D3B] shadow-sm">
               <Sparkles className="h-3.5 w-3.5 text-[#347259]" />
@@ -126,6 +130,7 @@ export function RoomCard({ room, branchSlug }: RoomCardProps) {
             <h3 className="font-serif text-xl font-bold text-[#1C2823]">
               {locale === "th" ? room.name_th : room.name_en}
             </h3>
+            {BOOKING_ENABLED && (
             <div className="shrink-0 text-right">
               <p
                 className={`text-xl font-bold ${
@@ -138,6 +143,7 @@ export function RoomCard({ room, branchSlug }: RoomCardProps) {
                 {t.branchPage.perNight}
               </p>
             </div>
+            )}
           </div>
 
           <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#4C5F56]">
@@ -148,7 +154,7 @@ export function RoomCard({ room, branchSlug }: RoomCardProps) {
                 String(room.max_guests)
               )}
             </span>
-            {room.extra_guest_fee > 0 && (
+            {BOOKING_ENABLED && room.extra_guest_fee > 0 && (
               <span className="rounded-full bg-[#F4F9F6] px-2.5 py-0.5 text-[11px] text-[#3B4A43]">
                 {t.branchPage.extraGuestNote.replace(
                   "{fee}",
@@ -182,14 +188,25 @@ export function RoomCard({ room, branchSlug }: RoomCardProps) {
 
         <div className="mt-6 border-t border-[#EEF4F1] pt-4">
           <Link
-            href={`/book?branch=${branchSlug}&room=${room.slug}`}
+            href={
+              BOOKING_ENABLED
+                ? `/book?branch=${branchSlug}&room=${room.slug}`
+                : inquiryUrl
+            }
+            {...(BOOKING_ENABLED
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
             className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white transition ${
               isKmk
                 ? "bg-[#1E4D3B] hover:bg-[#143327]"
                 : "bg-[#6B705C] hover:bg-[#525645]"
             }`}
           >
-            <span>{t.branchPage.bookThisRoom}</span>
+            <span>
+              {BOOKING_ENABLED
+                ? t.branchPage.bookThisRoom
+                : t.branchPage.inquireThisRoom}
+            </span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

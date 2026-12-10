@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowLeftRight, Globe, Menu, X } from "lucide-react";
 import { BrandLogo, LogoVariant } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
+import { BOOKING_ENABLED } from "@/lib/features";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { BranchSlug } from "@/types/database";
 
@@ -33,7 +34,12 @@ export function Navbar() {
     { href: "/contact", label: t.nav.contact },
   ];
 
-  const bookHref = activeBranch ? `/book?branch=${activeBranch}` : "/book";
+  const bookHref = !BOOKING_ENABLED
+    ? "/contact"
+    : activeBranch
+      ? `/book?branch=${activeBranch}`
+      : "/book";
+  const bookLabel = BOOKING_ENABLED ? t.nav.bookNow : t.nav.contactUs;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#E5EDE9] bg-white/95 backdrop-blur-md">
@@ -137,7 +143,7 @@ export function Navbar() {
                 : "bg-[#1E4D3B] hover:bg-[#143327]"
             }`}
           >
-            {t.nav.bookNow}
+            {bookLabel}
           </Link>
 
           <button
@@ -200,7 +206,7 @@ export function Navbar() {
                 : "bg-[#1E4D3B]"
             }`}
           >
-            {t.nav.bookNow}
+            {bookLabel}
           </Link>
         </div>
       )}

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Branch, BranchSlug, RoomType } from "@/types/database";
 import { MOCK_BRANCHES, MOCK_ROOM_TYPES } from "@/data/mockData";
+import { BOOKING_ENABLED } from "@/lib/features";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
@@ -108,7 +109,7 @@ export function BranchPageView({
       </section>
 
       {/* Preselected Quick Booking Bar */}
-      <QuickBookingBar preselectedBranch={branch.slug} />
+      {BOOKING_ENABLED && <QuickBookingBar preselectedBranch={branch.slug} />}
 
       {/* Room Listings Exclusive to This Branch */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -119,7 +120,9 @@ export function BranchPageView({
               {t.branchPage.roomsTitle}
             </h2>
             <p className="mt-1.5 text-sm text-[#4C5F56]">
-              {t.branchPage.roomsSubtitle}
+              {BOOKING_ENABLED
+                ? t.branchPage.roomsSubtitle
+                : t.branchPage.roomsSubtitleInfo}
             </p>
           </div>
         </div>
