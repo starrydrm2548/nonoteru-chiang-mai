@@ -49,14 +49,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const configuredDeposit = Number(
-      process.env.NEXT_PUBLIC_DEFAULT_DEPOSIT_PERCENT || 50
-    );
-    const depositPercent =
-      input.paymentMode === "full"
-        ? 100
-        : input.depositPercent ??
-          (configuredDeposit < 100 ? configuredDeposit : 50);
+    // Online bookings are always charged in full (deposit option removed)
+    const depositPercent = 100;
 
     const availability = await getBranchAvailability({
       branchSlug: input.branchSlug as BranchSlug,

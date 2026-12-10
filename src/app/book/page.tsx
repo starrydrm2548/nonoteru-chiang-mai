@@ -60,9 +60,6 @@ function BookingPageContent() {
   const [guestsCount, setGuestsCount] = useState(
     Math.max(1, Number(searchParams.get("guests") || 2))
   );
-  const [paymentOption, setPaymentOption] = useState<"full" | "deposit">(
-    "full"
-  );
 
   const [branchInfo, setBranchInfo] = useState<Branch>(
     () =>
@@ -106,7 +103,8 @@ function BookingPageContent() {
       : null
   );
 
-  const depositPercent = paymentOption === "deposit" ? 50 : 100;
+  // Online bookings are always paid in full
+  const depositPercent = 100;
 
   useEffect(() => {
     let active = true;
@@ -206,7 +204,7 @@ function BookingPageContent() {
           guestName,
           guestEmail,
           guestPhone,
-          paymentMode: paymentOption,
+          paymentMode: "full",
           depositPercent,
           notes,
         }),
@@ -553,37 +551,6 @@ function BookingPageContent() {
                     : "Includes seasonal / peak rate"}
                 </span>
               )}
-            </div>
-
-            {/* Payment Option: Full vs 50% Deposit */}
-            <div className="mt-4">
-              <p className="text-xs font-semibold text-[#3B4A43]">
-                {locale === "th" ? "รูปแบบการชำระเงิน" : "Payment Option"}
-              </p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPaymentOption("full")}
-                  className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
-                    paymentOption === "full"
-                      ? "border-[#1E4D3B] bg-[#E8F3EE] text-[#1E4D3B]"
-                      : "border-[#DCE8E2] text-[#4C5F56]"
-                  }`}
-                >
-                  {locale === "th" ? "จ่ายเต็มจำนวน (100%)" : "Full Payment (100%)"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPaymentOption("deposit")}
-                  className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
-                    paymentOption === "deposit"
-                      ? "border-[#1E4D3B] bg-[#E8F3EE] text-[#1E4D3B]"
-                      : "border-[#DCE8E2] text-[#4C5F56]"
-                  }`}
-                >
-                  {locale === "th" ? "จ่ายค่ามัดจำ (50%)" : "50% Deposit"}
-                </button>
-              </div>
             </div>
 
             {pricing && (
