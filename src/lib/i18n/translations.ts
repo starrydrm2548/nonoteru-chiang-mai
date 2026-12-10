@@ -29,7 +29,7 @@ export const translations = {
       exploreBranch: "เข้าสู่หน้าสาขานี้",
       viewRooms: "ดูห้องพักของสาขานี้",
       branchOneRoomSummary: "ห้องเตียงเดียวส่วนตัว • ห้องพักรวมเตียงเดี่ยว",
-      branchTwoRoomSummary: "ห้องพักรวม (เตียงล่างทั้งหมด) • ห้องครอบครัว",
+      branchTwoRoomSummary: "ห้องพักรวมเตียงเดี่ยว",
       heroSubtitleInfo:
         "NONOTERU CHIANG MAI มี 2 สาขาที่มีเอกลักษณ์และประเภทห้องพักแตกต่างกัน เลือกดูสาขาที่ใช่ แล้วทักหาเราทาง Facebook หรือโทรสอบถามห้องว่างและราคาได้เลย",
       infoTitle: "ทำไมต้องพักกับ NONOTERU",
@@ -37,8 +37,8 @@ export const translations = {
         "ที่พักสไตล์มินิมอลอบอุ่น 2 ทำเลใจกลางเชียงใหม่ ทักแชทสอบถามห้องว่างได้ทุกวัน",
       perksInfo: [
         {
-          title: "เตียงล่างทุกเตียง ไม่มีเตียงบน",
-          desc: "ห้องพักรวมทั้ง 2 สาขาออกแบบให้เป็นเตียงล่างทั้งหมด ไม่ต้องปีนบันได หลับสบายเป็นส่วนตัว",
+          title: "เตียงเดี่ยวทุกเตียง ไม่มีเตียงสองชั้น",
+          desc: "ห้องพักรวมทั้ง 2 สาขาเป็นเตียงเดี่ยว ไม่ต้องปีนบันได หลับสบายเป็นส่วนตัว",
         },
         {
           title: "2 ทำเลใจกลางเมืองเก่า",
@@ -59,8 +59,8 @@ export const translations = {
         "รับประกันราคาดีที่สุด พร้อมส่วนลดเข้าพักหลายคืนและยืนยันห้องพักทันที",
       perks: [
         {
-          title: "เตียงล่างทุกเตียง ไม่มีเตียงบน",
-          desc: "ห้องพักรวมทั้ง 2 สาขาออกแบบให้เป็นเตียงล่างทั้งหมด ไม่ต้องปีนบันได หลับสบายเป็นส่วนตัว",
+          title: "เตียงเดี่ยวทุกเตียง ไม่มีเตียงสองชั้น",
+          desc: "ห้องพักรวมทั้ง 2 สาขาเป็นเตียงเดี่ยว ไม่ต้องปีนบันได หลับสบายเป็นส่วนตัว",
         },
         {
           title: "แยก 2 สาขาชัดเจน ไม่สับสน",
@@ -164,7 +164,7 @@ export const translations = {
       exploreBranch: "Explore This Branch",
       viewRooms: "View Branch Rooms",
       branchOneRoomSummary: "Private Single-Bed Room • Single-Bed Dormitory",
-      branchTwoRoomSummary: "Dormitory (All Lower Bunks) • Family Room",
+      branchTwoRoomSummary: "Single-Bed Dormitory",
       heroSubtitleInfo:
         "NONOTERU CHIANG MAI operates two distinct branches with unique room styles. Explore the branch that suits you, then message us on Facebook or call us for availability and rates.",
       infoTitle: "Why Stay with NONOTERU",
@@ -172,8 +172,8 @@ export const translations = {
         "A warm minimalist stay in two central Chiang Mai locations. Message us any day to check availability.",
       perksInfo: [
         {
-          title: "100% Lower Bunks — No Upper Bunks",
-          desc: "Every dormitory bed across both branches is a comfortable ground-level lower bunk with full privacy curtains.",
+          title: "Single Beds — No Bunk Beds",
+          desc: "Every dormitory bed across both branches is a single bed: no ladders, just comfortable private rest.",
         },
         {
           title: "Two Old City Locations",
@@ -194,8 +194,8 @@ export const translations = {
         "Best direct rate guarantee with automatic multi-night discounts and instant confirmation.",
       perks: [
         {
-          title: "100% Lower Bunks — No Upper Bunks",
-          desc: "Every dormitory bed across both branches is a comfortable ground-level lower bunk with full privacy curtains.",
+          title: "Single Beds — No Bunk Beds",
+          desc: "Every dormitory bed across both branches is a single bed: no ladders, just comfortable private rest.",
         },
         {
           title: "Crystal-Clear 2-Branch Identity",

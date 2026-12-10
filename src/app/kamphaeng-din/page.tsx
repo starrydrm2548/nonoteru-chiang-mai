@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "ที่พักกำแพงดิน ใกล้ไนท์บาซาร์ เชียงใหม่ | Kamphaeng Din",
   description:
-    "ที่พัก NONOTERU สาขากำแพงดิน ใกล้ไนท์บาซาร์และคูเมืองเชียงใหม่ มีห้องครอบครัวและห้องพักรวมเตียงล่างทั้งหมด Stay near Chiang Mai Night Bazaar: family rooms and all-lower-bunk dormitory.",
+    "ที่พัก NONOTERU สาขากำแพงดิน ใกล้ไนท์บาซาร์และคูเมืองเชียงใหม่ มีห้องพักรวมเตียงเดี่ยว Stay near Chiang Mai Night Bazaar in our single-bed dormitory.",
   alternates: { canonical: "/kamphaeng-din" },
 };
 

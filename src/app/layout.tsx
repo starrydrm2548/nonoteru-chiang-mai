@@ -28,7 +28,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const SITE_DESCRIPTION =
-  "ที่พักสไตล์มินิมอลอบอุ่นในเชียงใหม่ 2 สาขา คลองแม่ข่าและกำแพงดิน ห้องส่วนตัว ห้องครอบครัว และห้องพักรวมเตียงล่างทั้งหมด Warm minimalist boutique stay in Chiang Mai with private rooms, family rooms and all-lower-bunk dormitories.";
+  "ที่พักสไตล์มินิมอลอบอุ่นในเชียงใหม่ 2 สาขา คลองแม่ข่าและกำแพงดิน ห้องเตียงเดียวส่วนตัวและห้องพักรวมเตียงเดี่ยว Warm minimalist hostel in Chiang Mai with private single-bed rooms and single-bed dormitories.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

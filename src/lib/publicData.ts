@@ -25,7 +25,7 @@ export async function getPublicBranchData(
   const fallbackBranch =
     MOCK_BRANCHES.find((b) => b.slug === branchSlug) || MOCK_BRANCHES[0];
   const fallbackRooms = MOCK_ROOM_TYPES.filter(
-    (r) => r.branch_id === fallbackBranch.id
+    (r) => r.branch_id === fallbackBranch.id && r.available_units_count !== 0
   );
 
   if (!isPublicSupabaseConfigured()) {
@@ -103,6 +103,21 @@ export async function getPublicBranchData(
             : mockFallbackRoom?.images || [],
       };
     });
+
+    // Hide room types whose units are all switched off (e.g. a room the branch no longer offers).
+    const { data: unitRows, error: unitsError } = await supabase
+      .from("units")
+      .select("room_type_id, is_active")
+      .in(
+        "room_type_id",
+        rooms.map((r) => r.id)
+      );
+    if (!unitsError && unitRows && unitRows.length > 0) {
+      const activeTypes = new Set(
+        unitRows.filter((u) => u.is_active).map((u) => u.room_type_id)
+      );
+      return { branch, rooms: rooms.filter((r) => activeTypes.has(r.id)) };
+    }
 
     return { branch, rooms };
   } catch {

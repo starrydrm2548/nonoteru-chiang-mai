@@ -23,7 +23,7 @@ export function BranchJsonLd({ branch, rooms }: { branch: Branch; rooms: RoomTyp
       addressCountry: "TH",
     },
     hasMap: branch.map_url,
-    amenityFeature: ["Free Wi-Fi", "24-hour common lounge", "Lower bunks only"].map(
+    amenityFeature: ["Free Wi-Fi", "24-hour common lounge"].map(
       (name) => ({ "@type": "LocationFeatureSpecification", name, value: true })
     ),
     containsPlace: rooms.map((room) => ({

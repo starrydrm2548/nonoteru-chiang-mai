@@ -51,9 +51,9 @@ export const MOCK_BRANCHES: Branch[] = [
     tagline_th: "เอิร์ธโทนอบอุ่น ใกล้ไนท์บาซาร์และกำแพงเมืองเก่า",
     tagline_en: "Warm Earth-Tone Retreat near Heritage Wall & Night Bazaar",
     description_th:
-      "ตั้งอยู่บนถนนกำแพงดิน เดินทางสะดวกสู่ไนท์บาซาร์และคูเมืองเชียงใหม่ โดดเด่นด้วยห้องครอบครัวขนาดใหญ่ และห้องพักรวมเอิร์ธโทนแบบเตียงล่างทั้งหมด ไม่มีเตียงบน",
+      "ตั้งอยู่บนถนนกำแพงดิน เดินทางสะดวกสู่ไนท์บาซาร์และคูเมืองเชียงใหม่ มีห้องพักรวมเตียงเดี่ยวบรรยากาศเอิร์ธโทนอบอุ่น",
     description_en:
-      "Located on historic Kamphaeng Din Road near Chiang Mai Night Bazaar. Featuring spacious Family Suites and our calm Earth-Tone All-Lower-Bunk Dormitory.",
+      "Located on historic Kamphaeng Din Road near Chiang Mai Night Bazaar, with a calm earth-tone Single-Bed Dormitory.",
     logo_url: "/images/logos/kamphaeng-din.svg",
     address: "Mueang Chiang Mai, Chiang Mai 50100",
     address_th: "อ.เมืองเชียงใหม่ จ.เชียงใหม่ 50100",
@@ -66,12 +66,12 @@ export const MOCK_BRANCHES: Branch[] = [
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
     highlights_th: [
       "ใกล้ไนท์บาซาร์และประตูท่าแพเพียง 5 นาที",
-      "ห้องครอบครัว (Family Room) & ห้องพักรวมเตียงล่างทั้งหมด",
+      "ห้องพักรวมเตียงเดี่ยว",
       "พื้นที่ส่วนกลางบรรยากาศสวนเอิร์ธโทนเงียบสงบ",
     ],
     highlights_en: [
       "5 minutes to Chiang Mai Night Bazaar & Tha Phae Gate",
-      "Spacious Family Rooms & All-Lower-Bunk Dormitory",
+      "Single-Bed Dormitory",
       "Quiet Earth-Tone Garden & Beverage Lounge",
     ],
   },
@@ -164,10 +164,10 @@ export const MOCK_ROOM_TYPES: RoomType[] = [
     id: "bbbb2222-2222-4222-8222-222222222201",
     branch_id: "22222222-2222-4222-8222-222222222202",
     slug: "kd-dorm-lower-bunk",
-    name_th: "ห้องพักรวม เอิร์ธโทน (เตียงล่างทั้งหมด ไม่มีเตียงบน)",
-    name_en: "Earth-Tone Dormitory (Lower Bunk Only)",
+    name_th: "ห้องพักรวมเตียงเดี่ยว",
+    name_en: "Single-Bed Dormitory",
     category: "dormitory",
-    is_lower_bunk_only: true,
+    is_lower_bunk_only: false,
     base_price: 420,
     extra_guest_fee: 0,
     base_guests: 1,
@@ -177,13 +177,13 @@ export const MOCK_ROOM_TYPES: RoomType[] = [
       { min_nights: 7, discount_percent: 20 },
     ],
     description:
-      "Calm olive & earth-tone dormitory where every single bed is a spacious lower bunk—no climbing, no upper bunks.",
+      "Calm olive and earth-tone dormitory with single beds, blackout privacy curtains, under-bed storage and personal reading lights.",
     description_th:
-      "ห้องพักรวมโทนเขียวมะกอกและเอิร์ธโทนสุดอบอุ่น เตียงล่างทั้งหมด ไม่มีเตียงบน ไม่ต้องปีนบันได หลับสบายพร้อมม่านทึบแสง",
+      "ห้องพักรวมเตียงเดี่ยวโทนเขียวมะกอกและเอิร์ธโทนอบอุ่น มีม่านทึบแสงส่วนตัว ลิ้นชักเก็บสัมภาระใต้เตียง และไฟอ่านหนังสือส่วนตัว",
     description_en:
-      "Calm olive & earth-tone dormitory where every single bed is a spacious lower bunk—no climbing, no upper bunks.",
+      "Calm olive and earth-tone dormitory with single beds, blackout privacy curtains, under-bed storage and personal reading lights.",
     amenities_th: [
-      "เตียงล่างทั้งหมด ไม่มีเตียงบน",
+      "เตียงเดี่ยว",
       "ม่านทึบแสงส่วนตัว",
       "ลิ้นชักเก็บสัมภาระใต้เตียง",
       "ไฟอ่านหนังสือส่วนตัว",
@@ -191,7 +191,7 @@ export const MOCK_ROOM_TYPES: RoomType[] = [
       "Wi-Fi ความเร็วสูง",
     ],
     amenities_en: [
-      "All Lower Bunks Only (No Upper Bunks)",
+      "Single Bed",
       "Blackout Privacy Curtain",
       "Under-bed Luggage Drawer",
       "Personal Reading Lamp",
@@ -246,7 +246,7 @@ export const MOCK_ROOM_TYPES: RoomType[] = [
       "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
     ],
-    available_units_count: 2,
+    available_units_count: 0,
   },
 ];
 
