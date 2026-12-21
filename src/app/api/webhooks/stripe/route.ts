@@ -102,18 +102,42 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Deduct unit/bed inventory in blocked_dates immediately
-    const { error: blockError } = await supabase.from("blocked_dates").insert({
-      unit_id: booking.unit_id,
-      start_date: booking.check_in,
-      end_date: booking.check_out,
-      source: "direct_web",
-      booking_id: booking.id,
-      reason: `Direct Web Booking ${booking.booking_ref}`,
-    });
+    // 2. Confirm the inventory hold taken at checkout (or create it for older sessions)
+    const { data: existingHold } = await supabase
+      .from("blocked_dates")
+      .select("id")
+      .eq("booking_id", booking.id)
+      .maybeSingle();
 
-    if (blockError && blockError.code !== "23505") {
-      console.error("Inventory block insert warning:", blockError);
+    let overbooked = false;
+    if (existingHold) {
+      await supabase
+        .from("blocked_dates")
+        .update({ reason: `Direct Web Booking ${booking.booking_ref}` })
+        .eq("id", existingHold.id);
+    } else {
+      const { error: blockError } = await supabase.from("blocked_dates").insert({
+        unit_id: booking.unit_id,
+        start_date: booking.check_in,
+        end_date: booking.check_out,
+        source: "direct_web",
+        booking_id: booking.id,
+        reason: `Direct Web Booking ${booking.booking_ref}`,
+      });
+      if (blockError) {
+        // 23P01 = the unit is already taken for these dates (OTA or another booking).
+        // The guest has paid, so staff must move them or refund: never fail silently.
+        overbooked = blockError.code === "23P01";
+        console.error("Inventory block insert failed:", blockError);
+        await supabase
+          .from("bookings")
+          .update({
+            notes: [booking.notes, "⚠️ OVERBOOKING: unit was taken before payment completed. Reassign or refund."]
+              .filter(Boolean)
+              .join("\n"),
+          })
+          .eq("id", booking.id);
+      }
     }
 
     // 3. Dispatch Resend Confirmation Email + LINE Admin Alert
@@ -156,10 +180,15 @@ export async function POST(request: NextRequest) {
       source: "direct_web (Stripe)",
     };
 
-    await Promise.allSettled([
-      sendBookingConfirmationEmail(notificationPayload),
-      sendLineAdminAlert(notificationPayload),
-    ]);
+    if (overbooked) {
+      // Hold the guest email until staff has a room for them; alert staff now.
+      await sendLineAdminAlert(notificationPayload, { overbooked: true });
+    } else {
+      await Promise.allSettled([
+        sendBookingConfirmationEmail(notificationPayload),
+        sendLineAdminAlert(notificationPayload),
+      ]);
+    }
   } else if (event.type === "checkout.session.expired") {
     const session = event.data.object as Stripe.Checkout.Session;
     const supabase = createAdminClient();
@@ -173,12 +202,18 @@ export async function POST(request: NextRequest) {
       })
       .eq("payment_status", "pending");
 
-    const { error: expireError } = bookingId
-      ? await baseUpdate.eq("id", bookingId)
-      : await baseUpdate.eq("stripe_session_id", session.id);
+    const { data: expiredRows, error: expireError } = bookingId
+      ? await baseUpdate.eq("id", bookingId).select("id")
+      : await baseUpdate.eq("stripe_session_id", session.id).select("id");
 
     if (expireError) {
       console.error("Failed to expire pending booking:", expireError);
+    }
+
+    // Release the inventory hold taken at checkout so the bed is sellable again
+    const expiredIds = (expiredRows || []).map((row) => row.id);
+    if (expiredIds.length > 0) {
+      await supabase.from("blocked_dates").delete().in("booking_id", expiredIds);
     }
   }
 
