@@ -2,6 +2,7 @@
 
 import React from "react";
 import {
+  CalendarCheck,
   ExternalLink,
   Mail,
   MapPin,
@@ -31,12 +32,12 @@ export default function ContactPage() {
           </h1>
           <p className="mt-2 text-sm text-[#4C5F56]">
             {locale === "th"
-              ? "ใช้ช่องทางติดต่อเดียวกันทั้ง 2 สาขา ทักแชท Facebook หรือโทรหาเรา แล้วแจ้งสาขาที่สนใจได้เลย"
-              : "One contact for both branches. Message us on Facebook or call, and let us know which branch you are interested in."}
+              ? "ใช้ช่องทางติดต่อเดียวกันทั้ง 2 สาขา ทักแชท Facebook โทรหาเรา หรือจองผ่าน Booking.com ได้เลย"
+              : "One contact for both branches. Message us on Facebook, call, or book on Booking.com."}
           </p>
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <a
             href={CENTRAL_CONTACT.phoneHref}
             className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4 hover:border-[#1E4D3B]"
@@ -76,6 +77,21 @@ export default function ContactPage() {
               <p className="text-[11px] font-semibold text-[#549178]">FACEBOOK</p>
               <p className="truncate text-sm font-bold text-[#1C2823]">
                 Nono Teru Hostel
+              </p>
+            </div>
+          </a>
+
+          <a
+            href={CENTRAL_CONTACT.bookingComUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 rounded-2xl border border-[#DCE8E2] bg-[#F9FAF9] p-4 hover:border-[#003580]"
+          >
+            <CalendarCheck className="h-5 w-5 text-[#003580]" />
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold text-[#549178]">BOOKING.COM</p>
+              <p className="truncate text-sm font-bold text-[#1C2823]">
+                {locale === "th" ? "จองผ่าน Booking.com" : "Book on Booking.com"}
               </p>
             </div>
           </a>

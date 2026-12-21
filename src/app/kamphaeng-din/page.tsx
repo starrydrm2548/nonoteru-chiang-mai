@@ -4,7 +4,9 @@ import { getPublicBranchData } from "@/lib/publicData";
 import { BranchJsonLd } from "@/components/BranchJsonLd";
 import type { Metadata } from "next";
 
-export const dynamic = "force-dynamic";
+// Cache the page and refresh it in the background at most every 5 minutes.
+// Admin price/photo changes still refresh it right away via revalidatePath.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "ที่พักกำแพงดิน ใกล้ไนท์บาซาร์ เชียงใหม่ | Kamphaeng Din",

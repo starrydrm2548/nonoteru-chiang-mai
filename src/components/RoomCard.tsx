@@ -53,6 +53,8 @@ export function RoomCard({ room, branchSlug }: RoomCardProps) {
       <div className="relative h-64 w-full overflow-hidden bg-[#EEF5F2] sm:h-72">
         {images[imgIdx] && (
           <img
+            loading="lazy"
+            decoding="async"
             src={images[imgIdx]}
             alt={locale === "th" ? room.name_th : room.name_en}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
