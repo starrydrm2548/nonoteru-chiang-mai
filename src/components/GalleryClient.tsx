@@ -70,6 +70,8 @@ export function GalleryClient({ items }: GalleryClientProps) {
           >
             <div className="relative h-64 overflow-hidden">
               <img
+                loading="lazy"
+                decoding="async"
                 src={item.image_url}
                 alt={locale === "th" ? item.room_label_th : item.room_label_en}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

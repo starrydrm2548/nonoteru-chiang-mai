@@ -6,6 +6,7 @@ export const CENTRAL_CONTACT = {
   phoneHref: "tel:+66989198239",
   facebookUrl: "https://www.facebook.com/profile.php?id=61596268216213",
   email: "nonoterukamphaengdin@gmail.com",
+  bookingComUrl: "https://www.booking.com/Share-AaOa5N",
 };
 
 export const MOCK_BRANCHES: Branch[] = [

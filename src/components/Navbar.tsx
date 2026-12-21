@@ -87,14 +87,14 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
         <Link
           href={activeBranch ? `/${activeBranch}` : "/"}
-          className="flex items-center gap-3 focus:outline-none"
+          className="flex shrink-0 items-center gap-3 focus:outline-none"
           aria-label="NONOTERU CHIANG MAI"
         >
           <BrandLogo variant={logoVariant} />
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
@@ -105,7 +105,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3.5 xl:text-sm ${
                   isActive
                     ? "bg-[#E8F3EE] text-[#1E4D3B]"
                     : "text-[#3B4A43] hover:bg-[#F4F9F6] hover:text-[#1E4D3B]"
@@ -122,7 +122,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLocale}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E7DE] bg-[#F4F9F6] px-3 py-1.5 text-xs font-semibold text-[#1E4D3B] transition hover:bg-[#E8F3EE]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#D4E7DE] bg-[#F4F9F6] px-3 py-1.5 text-xs font-semibold text-[#1E4D3B] transition hover:bg-[#E8F3EE]"
             aria-label="Toggle language"
           >
             <Globe className="h-3.5 w-3.5" />
@@ -137,7 +137,7 @@ export function Navbar() {
 
           <Link
             href={bookHref}
-            className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition sm:inline-flex ${
+            className={`hidden whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition sm:inline-flex lg:hidden xl:inline-flex ${
               activeBranch === "kamphaeng-din"
                 ? "bg-[#6B705C] hover:bg-[#585C4B]"
                 : "bg-[#1E4D3B] hover:bg-[#143327]"

@@ -15,7 +15,15 @@ export function isPublicSupabaseConfigured(): boolean {
 function getPublicClient() {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      // If the database is slow or paused, fall back to the built-in data quickly
+      // instead of leaving the visitor on a blank loading page.
+      global: {
+        fetch: (input, init) =>
+          fetch(input, { ...init, signal: AbortSignal.timeout(4000) }),
+      },
+    }
   );
 }
 

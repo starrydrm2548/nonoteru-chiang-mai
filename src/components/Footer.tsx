@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ExternalLink, Mail, MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck, ExternalLink, Mail, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
 import { BOOKING_ENABLED } from "@/lib/features";
@@ -49,6 +49,15 @@ export function Footer() {
                 >
                   <MessageCircle className="h-4 w-4 text-[#1E4D3B]" />
                   <span>Facebook: Nono Teru Hostel</span>
+                </a>
+                <a
+                  href={CENTRAL_CONTACT.bookingComUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-[#1E4D3B]"
+                >
+                  <CalendarCheck className="h-4 w-4 text-[#1E4D3B]" />
+                  <span>Booking.com</span>
                 </a>
               </div>
             </div>
