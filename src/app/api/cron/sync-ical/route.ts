@@ -60,10 +60,26 @@ async function runSync(request: NextRequest) {
     });
   }
 
+  const supabase = createAdminClient();
+
+  // Safety net: release holds of unpaid checkouts whose Stripe "expired" webhook never arrived.
+  // Checkout sessions expire after ~31 minutes, so anything pending for 2 hours is dead.
+  const staleBefore = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+  const { data: staleRows } = await supabase
+    .from("bookings")
+    .update({ payment_status: "cancelled", booking_status: "cancelled" })
+    .eq("payment_status", "pending")
+    .eq("source", "direct_web")
+    .lt("created_at", staleBefore)
+    .select("id");
+  const staleIds = (staleRows || []).map((row) => row.id);
+  if (staleIds.length > 0) {
+    await supabase.from("blocked_dates").delete().in("booking_id", staleIds);
+  }
+
   const { searchParams } = new URL(request.url);
   const unitIdFilter = searchParams.get("unitId");
 
-  const supabase = createAdminClient();
   let query = supabase
     .from("units")
     .select("id, unit_name, ical_import_url_booking, ical_import_url_agoda")
@@ -83,6 +99,7 @@ async function runSync(request: NextRequest) {
     unitName: string;
     source: "booking_com" | "agoda";
     eventsSynced: number;
+    conflicts?: number;
     error?: string;
   }> = [];
 
@@ -120,6 +137,7 @@ async function runSync(request: NextRequest) {
     ok: true,
     syncedAt: new Date().toISOString(),
     syncedFeedsCount: results.length,
+    releasedStaleHolds: staleIds.length,
     results,
   });
 }

@@ -137,6 +137,48 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Hold a unit for this booking right away, before the guest pays.
+    // blocked_dates has an exclusion constraint per unit, so the insert itself is the
+    // lock: if another guest grabbed the same unit a moment ago it fails with 23P01
+    // and we try the next free unit. Without this, two guests could pay for one bed.
+    let heldUnit: (typeof selectedRoomAvail.availableUnits)[number] | null = null;
+    for (const candidate of selectedRoomAvail.availableUnits) {
+      const { error: holdError } = await supabase.from("blocked_dates").insert({
+        unit_id: candidate.id,
+        start_date: input.checkIn,
+        end_date: input.checkOut,
+        source: "direct_web",
+        booking_id: booking.id,
+        reason: `Pending payment ${booking.booking_ref}`,
+      });
+      if (!holdError) {
+        heldUnit = candidate;
+        break;
+      }
+      if (holdError.code !== "23P01") {
+        await cancelPendingBooking(supabase, booking.id);
+        return NextResponse.json(
+          { error: `Failed to hold the room: ${holdError.message}` },
+          { status: 500 }
+        );
+      }
+    }
+
+    if (!heldUnit) {
+      await cancelPendingBooking(supabase, booking.id);
+      return NextResponse.json(
+        { error: "No rooms/beds available for the selected dates." },
+        { status: 409 }
+      );
+    }
+
+    if (heldUnit.id !== unitToBook.id) {
+      await supabase
+        .from("bookings")
+        .update({ unit_id: heldUnit.id })
+        .eq("id", booking.id);
+    }
+
     const stripe = getStripeClient();
     const rawSiteUrl = (
       process.env.NEXT_PUBLIC_SITE_URL || request.nextUrl.origin
@@ -150,40 +192,47 @@ export async function POST(request: NextRequest) {
         ? `Deposit (${pricing.depositPercent}%) - ${availability.branch.name_en}: ${selectedRoomAvail.roomType.name_en}`
         : `${availability.branch.name_en}: ${selectedRoomAvail.roomType.name_en}`;
 
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      // Unpaid checkouts expire after ~30 min (Stripe minimum) so pending rows clear fast
-      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
-      // Supports Visa, Mastercard, Amex, and Apple Pay (when domain is enabled in Stripe)
-      payment_method_types: ["card"],
-      customer_email: input.guestEmail.trim(),
-      line_items: [
-        {
-          price_data: {
-            currency: "thb",
-            unit_amount: Math.round(pricing.depositAmount * 100),
-            product_data: {
-              name: chargeLabel,
-              description: `${input.checkIn} to ${input.checkOut} (${pricing.nights} nights) · Unit ${unitToBook.unit_name} · Ref ${booking.booking_ref}`,
+    let session: Awaited<ReturnType<typeof stripe.checkout.sessions.create>>;
+    try {
+      session = await stripe.checkout.sessions.create({
+        mode: "payment",
+        // Unpaid checkouts expire after ~30 min (Stripe minimum) so pending rows clear fast
+        expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
+        // Supports Visa, Mastercard, Amex, and Apple Pay (when domain is enabled in Stripe)
+        payment_method_types: ["card"],
+        customer_email: input.guestEmail.trim(),
+        line_items: [
+          {
+            price_data: {
+              currency: "thb",
+              unit_amount: Math.round(pricing.depositAmount * 100),
+              product_data: {
+                name: chargeLabel,
+                description: `${input.checkIn} to ${input.checkOut} (${pricing.nights} nights) · Unit ${heldUnit.unit_name} · Ref ${booking.booking_ref}`,
+              },
             },
+            quantity: 1,
           },
-          quantity: 1,
+        ],
+        metadata: {
+          bookingId: booking.id,
+          bookingRef: booking.booking_ref,
+          branchId: availability.branch.id,
+          branchSlug: availability.branch.slug,
+          unitId: heldUnit.id,
+          checkIn: input.checkIn,
+          checkOut: input.checkOut,
         },
-      ],
-      metadata: {
-        bookingId: booking.id,
-        bookingRef: booking.booking_ref,
-        branchId: availability.branch.id,
-        branchSlug: availability.branch.slug,
-        unitId: unitToBook.id,
-        checkIn: input.checkIn,
-        checkOut: input.checkOut,
-      },
-      success_url: `${siteUrl}/book/success?session_id={CHECKOUT_SESSION_ID}&ref=${encodeURIComponent(
-        booking.booking_ref
-      )}`,
-      cancel_url: `${siteUrl}/book?branch=${availability.branch.slug}&cancelled=1`,
-    });
+        success_url: `${siteUrl}/book/success?session_id={CHECKOUT_SESSION_ID}&ref=${encodeURIComponent(
+          booking.booking_ref
+        )}`,
+        cancel_url: `${siteUrl}/book?branch=${availability.branch.slug}&cancelled=1`,
+      });
+    } catch (stripeError) {
+      // Release the hold so the bed does not stay blocked for a checkout that never started
+      await cancelPendingBooking(supabase, booking.id);
+      throw stripeError;
+    }
 
     await supabase
       .from("bookings")
@@ -201,4 +250,17 @@ export async function POST(request: NextRequest) {
     console.error("Checkout API error:", err);
     return NextResponse.json({ error: message }, { status: 500 });
   }
+}
+
+/** Cancels a booking that never got paid and releases its inventory hold. */
+async function cancelPendingBooking(
+  supabase: ReturnType<typeof createAdminClient>,
+  bookingId: string
+) {
+  await supabase.from("blocked_dates").delete().eq("booking_id", bookingId);
+  await supabase
+    .from("bookings")
+    .update({ payment_status: "cancelled", booking_status: "cancelled" })
+    .eq("id", bookingId)
+    .eq("payment_status", "pending");
 }

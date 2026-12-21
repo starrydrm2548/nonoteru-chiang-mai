@@ -1,5 +1,19 @@
 import { Resend } from "resend";
 import { formatTHB } from "./pricing";
+import { CENTRAL_CONTACT } from "@/data/mockData";
+
+/** Escapes text before it goes into the email HTML (guest names come from a public form). */
+function esc(value: string | number | null | undefined): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** Gmail and Outlook do not render SVG images, so emails fall back to the raster logo. */
+const EMAIL_SAFE_LOGO = "/images/logos/nonoteru-logo.jpg";
 
 export interface BookingNotificationPayload {
   bookingRef: string;
@@ -45,9 +59,13 @@ export async function sendBookingConfirmationEmail(
   const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ).replace(/\/$/, "");
-  const fullLogoUrl = payload.branchLogoUrl.startsWith("http")
-    ? payload.branchLogoUrl
-    : `${siteUrl}${payload.branchLogoUrl}`;
+  const logoPath = /\.svg($|\?)/i.test(payload.branchLogoUrl)
+    ? EMAIL_SAFE_LOGO
+    : payload.branchLogoUrl;
+  const fullLogoUrl = logoPath.startsWith("http") ? logoPath : `${siteUrl}${logoPath}`;
+  const mapUrl = /^https:\/\//i.test(payload.branchMapUrl)
+    ? payload.branchMapUrl
+    : "https://maps.google.com";
 
   const remainingBalance = Math.max(0, payload.totalPrice - payload.amountPaid);
 
@@ -56,7 +74,7 @@ export async function sendBookingConfirmationEmail(
 <html lang="th">
 <head>
   <meta charset="utf-8" />
-  <title>Booking Confirmation - ${payload.bookingRef}</title>
+  <title>Booking Confirmation - ${esc(payload.bookingRef)}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F9FAF9;font-family:'Helvetica Neue',Arial,sans-serif;color:#1C2823;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;">
@@ -64,25 +82,25 @@ export async function sendBookingConfirmationEmail(
       <td align="center">
         <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #D4E7DE;border-radius:20px;overflow:hidden;">
           <tr>
-            <td style="background:${payload.branchColor};padding:28px 32px;color:#FFFFFF;">
-              <img src="${fullLogoUrl}" alt="${payload.branchNameEn}" style="height:44px;display:block;background:#FFFFFF;padding:6px 12px;border-radius:10px;margin-bottom:16px;" />
+            <td style="background:${esc(payload.branchColor)};padding:28px 32px;color:#FFFFFF;">
+              <img src="${esc(fullLogoUrl)}" alt="${esc(payload.branchNameEn)}" style="height:44px;display:block;background:#FFFFFF;padding:6px 12px;border-radius:10px;margin-bottom:16px;" />
               <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">Booking Confirmed</div>
-              <h1 style="margin:6px 0 0;font-size:24px;font-weight:700;">ยืนยันการจองห้องพัก · ${payload.bookingRef}</h1>
+              <h1 style="margin:6px 0 0;font-size:24px;font-weight:700;">ยืนยันการจองห้องพัก · ${esc(payload.bookingRef)}</h1>
             </td>
           </tr>
           <tr>
             <td style="padding:28px 32px;">
               <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">
-                สวัสดีคุณ <strong>${payload.guestName}</strong> (Dear ${payload.guestName}),<br/>
-                ขอบคุณที่เลือกเข้าพักกับ <strong>${payload.branchNameTh} (${payload.branchNameEn})</strong> การจองและการชำระเงินของคุณได้รับการยืนยันเรียบร้อยแล้ว
+                สวัสดีคุณ <strong>${esc(payload.guestName)}</strong> (Dear ${esc(payload.guestName)}),<br/>
+                ขอบคุณที่เลือกเข้าพักกับ <strong>${esc(payload.branchNameTh)} (${esc(payload.branchNameEn)})</strong> การจองและการชำระเงินของคุณได้รับการยืนยันเรียบร้อยแล้ว
               </p>
 
               <div style="background:#F4F9F6;border:1px solid #CBE0D5;border-radius:14px;padding:18px 20px;margin-bottom:20px;">
-                <div style="font-size:12px;font-weight:700;color:${payload.branchColor};text-transform:uppercase;letter-spacing:1px;">Selected Branch / สาขาที่เข้าพัก</div>
-                <div style="font-size:18px;font-weight:700;margin-top:4px;">${payload.branchNameTh} (${payload.branchNameEn})</div>
-                <div style="font-size:13px;color:#4C5F56;margin-top:4px;">${payload.branchAddress}</div>
+                <div style="font-size:12px;font-weight:700;color:${esc(payload.branchColor)};text-transform:uppercase;letter-spacing:1px;">Selected Branch / สาขาที่เข้าพัก</div>
+                <div style="font-size:18px;font-weight:700;margin-top:4px;">${esc(payload.branchNameTh)} (${esc(payload.branchNameEn)})</div>
+                <div style="font-size:13px;color:#4C5F56;margin-top:4px;">${esc(payload.branchAddress)}</div>
                 <div style="margin-top:12px;">
-                  <a href="${payload.branchMapUrl}" target="_blank" style="display:inline-block;background:${payload.branchColor};color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;">
+                  <a href="${esc(mapUrl)}" target="_blank" style="display:inline-block;background:${esc(payload.branchColor)};color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;">
                     เปิดแผนที่ Google Maps นำทาง →
                   </a>
                 </div>
@@ -91,23 +109,23 @@ export async function sendBookingConfirmationEmail(
               <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="border-collapse:collapse;font-size:14px;margin-bottom:20px;">
                 <tr style="border-bottom:1px solid #EEF4F1;">
                   <td style="color:#5B7066;">รหัสการจอง (Booking Ref)</td>
-                  <td align="right" style="font-weight:700;">${payload.bookingRef}</td>
+                  <td align="right" style="font-weight:700;">${esc(payload.bookingRef)}</td>
                 </tr>
                 <tr style="border-bottom:1px solid #EEF4F1;">
                   <td style="color:#5B7066;">ประเภทห้องพัก (Room)</td>
-                  <td align="right" style="font-weight:700;">${payload.roomNameTh} (${payload.unitName})</td>
+                  <td align="right" style="font-weight:700;">${esc(payload.roomNameTh)} (${esc(payload.unitName)})</td>
                 </tr>
                 <tr style="border-bottom:1px solid #EEF4F1;">
                   <td style="color:#5B7066;">เช็กอิน (Check-in 14:00)</td>
-                  <td align="right" style="font-weight:700;">${payload.checkIn}</td>
+                  <td align="right" style="font-weight:700;">${esc(payload.checkIn)}</td>
                 </tr>
                 <tr style="border-bottom:1px solid #EEF4F1;">
                   <td style="color:#5B7066;">เช็กเอาต์ (Check-out 11:00)</td>
-                  <td align="right" style="font-weight:700;">${payload.checkOut}</td>
+                  <td align="right" style="font-weight:700;">${esc(payload.checkOut)}</td>
                 </tr>
                 <tr style="border-bottom:1px solid #EEF4F1;">
                   <td style="color:#5B7066;">จำนวนผู้เข้าพัก (Guests)</td>
-                  <td align="right" style="font-weight:700;">${payload.guestsCount} ท่าน</td>
+                  <td align="right" style="font-weight:700;">${esc(payload.guestsCount)} ท่าน</td>
                 </tr>
                 <tr style="border-bottom:1px solid #EEF4F1;">
                   <td style="color:#5B7066;">ยอดรวมทั้งสิ้น (Total)</td>
@@ -128,7 +146,7 @@ export async function sendBookingConfirmationEmail(
               </table>
 
               <p style="margin:0;font-size:12px;color:#5B7066;line-height:1.6;">
-                หากต้องการสอบถามเพิ่มเติม สามารถติดต่อ LINE: @nonoteruchiangmai หรือโทร +66 53 271 889
+                หากต้องการสอบถามเพิ่มเติม โทร ${esc(CENTRAL_CONTACT.phone)} หรืออีเมล ${esc(CENTRAL_CONTACT.email)}
               </p>
             </td>
           </tr>
@@ -162,7 +180,8 @@ export async function sendBookingConfirmationEmail(
 }
 
 export async function sendLineAdminAlert(
-  payload: BookingNotificationPayload
+  payload: BookingNotificationPayload,
+  options: { overbooked?: boolean } = {}
 ): Promise<{ sent: boolean; error?: string }> {
   const channelToken = process.env.LINE_CHANNEL_ACCESS_TOKEN;
   const adminUserId = process.env.LINE_ADMIN_USER_ID;
@@ -176,7 +195,12 @@ export async function sendLineAdminAlert(
 
   const remaining = Math.max(0, payload.totalPrice - payload.amountPaid);
   const textMessage = [
-    `🏨 มีการจองใหม่ชำระเงินแล้ว!`,
+    ...(options.overbooked
+      ? [
+          `⚠️ จองซ้อน! ลูกค้าจ่ายเงินแล้วแต่ห้อง/เตียงนี้ถูกใช้ไปแล้ว`,
+          `ยังไม่ได้ส่งอีเมลยืนยันให้ลูกค้า กรุณาย้ายห้องหรือคืนเงิน`,
+        ]
+      : [`🏨 มีการจองใหม่ชำระเงินแล้ว!`]),
     `รหัส: ${payload.bookingRef}`,
     `สาขา: ${payload.branchNameTh}`,
     `ห้อง/เตียง: ${payload.roomNameTh} (${payload.unitName})`,

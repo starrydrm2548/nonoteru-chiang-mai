@@ -133,7 +133,7 @@ export async function syncUnitIcalFeed(params: {
   unitId: string;
   source: "booking_com" | "agoda";
   feedUrl: string;
-}): Promise<{ eventsSynced: number; error?: string }> {
+}): Promise<{ eventsSynced: number; conflicts?: number; error?: string }> {
   const supabase = createAdminClient();
   const { unitId, source, feedUrl } = params;
 
@@ -169,6 +169,7 @@ export async function syncUnitIcalFeed(params: {
       .eq("source", source);
 
     let insertedCount = 0;
+    let conflictCount = 0;
     for (const ev of activeEvents) {
       const { error: insertErr } = await supabase.from("blocked_dates").insert({
         unit_id: unitId,
@@ -181,8 +182,11 @@ export async function syncUnitIcalFeed(params: {
 
       if (!insertErr) {
         insertedCount += 1;
-      } else if (insertErr.code !== "23P01") {
-        // 23P01 = exclusion constraint overlap (e.g. direct booking already owns those dates)
+      } else if (insertErr.code === "23P01") {
+        // 23P01 = these dates are already blocked on this unit (direct booking, manual
+        // block or the other OTA). Count it so staff can check for a double sale.
+        conflictCount += 1;
+      } else {
         console.warn("iCal insert skip:", insertErr.message);
       }
     }
@@ -197,11 +201,14 @@ export async function syncUnitIcalFeed(params: {
         source,
         status: "success",
         events_synced: insertedCount,
-        message: `Imported ${insertedCount} active event(s)`,
+        message:
+          conflictCount > 0
+            ? `Imported ${insertedCount} active event(s); ${conflictCount} overlapped dates already blocked on this unit (check for a double sale)`
+            : `Imported ${insertedCount} active event(s)`,
       }),
     ]);
 
-    return { eventsSynced: insertedCount };
+    return { eventsSynced: insertedCount, conflicts: conflictCount };
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown sync error";
     await supabase.from("ical_sync_logs").insert({
